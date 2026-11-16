@@ -34,7 +34,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our process | Uniforno</title>
-<meta name="description" content="How an order works at Uniforno — four clear steps: brief, design, mock-up for approval, production and delivery.">
+<meta name="description" content="How ordering works at Uniforno — two paths: order online in the configurator (sample, 50% deposit, visualisation, production in approx. 21 working days) or a custom quote for non-standard orders.">
 <link rel="canonical" href="https://uniforno.pl/en/proces">
 <link rel="alternate" hreflang="pl" href="https://uniforno.pl/proces">
 <link rel="alternate" hreflang="en" href="https://uniforno.pl/en/proces">
@@ -175,6 +175,32 @@
   .lang-switch .lang-cur { color: var(--ink); font-weight: 600; }
   .lang-switch .lang-sep { color: var(--border); }
   @media (max-width: 980px) { .lang-switch { margin-left: 14px; } }
+  /* ── DWIE DROGI (zamówienie online / indywidualna wycena) ── */
+  .paths { max-width: 1200px; margin: 0 auto; padding: 24px 48px 130px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .path { border: 0.5px solid var(--border); background: var(--paper); padding: 44px 40px 40px; scroll-margin-top: 100px; }
+  .path--online { background: var(--warm); }
+  .path-label { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .path-title { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 500; line-height: 1.1; color: var(--ink); margin-bottom: 14px; }
+  .path-lead { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+  .path .timeline { max-width: none; margin: 34px 0 36px; padding: 0; }
+  .path .timeline-step { grid-template-columns: 52px 1fr; gap: 20px; }
+  .path .timeline-icon { width: 52px; height: 52px; background: var(--paper); }
+  .path--quote .timeline-icon { background: var(--warm); }
+  .path .timeline-icon svg { width: 22px; height: 22px; }
+  .path .timeline-body { padding-bottom: 30px; padding-top: 4px; }
+  .path .timeline-step:last-child .timeline-body { padding-bottom: 0; }
+  .path .timeline-title { font-size: 24px; }
+  .path .timeline-desc { font-size: 14.5px; }
+  .path-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .path .btn-dark, .path .btn-outline { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-decoration: none; display: inline-block; padding: 16px 32px; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .path .btn-outline { color: var(--ink); border: 1px solid rgba(26,25,22,0.4); background: transparent; padding: 15px 31px; }
+  .path .btn-outline:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .path-note { font-size: 13px; color: var(--muted); }
+  .path-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; }
+  .path-jump a { font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: color 0.2s; }
+  .path-jump a:hover { color: var(--accent); }
+  @media (max-width: 1000px) { .paths { grid-template-columns: 1fr; max-width: 760px; } }
+  @media (max-width: 900px) { .paths { padding: 16px 24px 90px; gap: 16px; } .path { padding: 32px 22px 30px; } .path .timeline-step { grid-template-columns: 44px 1fr; gap: 16px; } .path .timeline-icon { width: 44px; height: 44px; } .path .timeline-icon svg { width: 19px; height: 19px; } .path .timeline-title { font-size: 22px; } }
 </style>
 <style id="nav-order-css">
   /* „Zamów online” – konfigurator /zamow: wyróżniony przycisk po prawej stronie menu, na telefonie widoczny bez otwierania menu */
@@ -272,27 +298,63 @@
 <header class="sub-hero">
   <div class="page-eyebrow">Our process</div>
   <h1 class="sub-title">A simple process, premium results.</h1>
-  <p class="sub-intro">From the first conversation to delivery at your door. We handle everything — you just approve.</p>
+  <p class="sub-intro">Two paths to finished clothing: order online in our configurator or get a custom quote for non-standard orders.</p>
+  <div class="path-jump"><a href="#online">Order online ↓</a><a href="#wycena">Custom quote ↓</a></div>
 </header>
-<section class="timeline">
-    <div class="timeline-step">
-      <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><div class="timeline-line"></div></div>
-      <div class="timeline-body"><div class="timeline-num">Step 01</div><h2 class="timeline-title">Brief &amp; conversation</h2><p class="timeline-desc">You fill in the form or call us. We talk about your needs, quantity, timeline and what your company clothing should express.</p></div>
+<section class="paths">
+  <article class="path path--online" id="online">
+    <div class="path-label">Path 1</div>
+    <h2 class="path-title">Order online</h2>
+    <p class="path-lead">When you choose a model from our range and brand it with your logo — from 30 pieces per design. You see the design and the price instantly in the configurator.</p>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 01</div><h3 class="timeline-title">Design in the configurator</h3><p class="timeline-desc">Choose the model, fit, fabric and colour, upload your logo and place the print on the garment preview. You see the price per piece straight away.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 02</div><h3 class="timeline-title">Sample — optional</h3><p class="timeline-desc">Order a single piece in the size of your choice, paid upfront. Ready in approx. 10 working days, without your labels. For orders of 100+ pieces we deduct its cost.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 03</div><h3 class="timeline-title">50% deposit</h3><p class="timeline-desc">You order production and pay half the amount. The other half is due when the order is ready — before shipping.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 04</div><h3 class="timeline-title">Visualisation for approval</h3><p class="timeline-desc">We prepare a visualisation: logo placement, colours and labels. You approve it or request changes — production starts only once you approve.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 05</div><h3 class="timeline-title">Production in approx. 21 working days</h3><p class="timeline-desc">Counted from the deposit payment and visualisation approval (with your own labels — from their arrival). Made in Poland; once the balance is paid, we ship to your address.</p></div>
+      </div>
     </div>
-    <div class="timeline-step">
-      <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg></div><div class="timeline-line"></div></div>
-      <div class="timeline-body"><div class="timeline-num">Step 02</div><h2 class="timeline-title">Design &amp; visualisation</h2><p class="timeline-desc">We prepare the cut and branding design. You receive a visualisation for approval — at no cost at this stage.</p></div>
+    <div class="path-cta"><a class="btn-dark" href="/zamow/en">Design and order online</a></div>
+  </article>
+  <article class="path path--quote" id="wycena">
+    <div class="path-label">Path 2</div>
+    <h2 class="path-title">Custom quote</h2>
+    <p class="path-lead">For non-standard orders: a product or fit outside the configurator, 200+ pieces of one design, or special branding and finishing.</p>
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 01</div><h3 class="timeline-title">Brief</h3><p class="timeline-desc">You fill in the form or call us and tell us what you want made, in what quantity and by when.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 02</div><h3 class="timeline-title">Conversation</h3><p class="timeline-desc">We ask about the details — fit, fabric, branding, labels and packaging — and what your company clothing should express.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 03</div><h3 class="timeline-title">Quote</h3><p class="timeline-desc">We send a concrete offer by email within 24 hours of your inquiry.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div class="timeline-line"></div></div>
+        <div class="timeline-body"><div class="timeline-num">Step 04</div><h3 class="timeline-title">Visualisation, production & delivery</h3><p class="timeline-desc">Once you accept the offer, we prepare the design and a visualisation — production starts once you approve it. We confirm the lead time in the offer — usually approx. 21 working days. We deliver to your chosen address and, if needed, to multiple addresses.</p></div>
+      </div>
     </div>
-    <div class="timeline-step">
-      <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div><div class="timeline-line"></div></div>
-      <div class="timeline-body"><div class="timeline-num">Step 03</div><h2 class="timeline-title">Visualisation for approval</h2><p class="timeline-desc">Before production starts, the visualisation lets you confirm the placement of the logo and prints, the colour choices and the whole composition. You approve or request changes, and we apply them until the final version — once you approve, the garments go to print.</p></div>
-    </div>
-    <div class="timeline-step">
-      <div class="timeline-marker"><div class="timeline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><div class="timeline-line"></div></div>
-      <div class="timeline-body"><div class="timeline-num">Step 04</div><h2 class="timeline-title">Production &amp; delivery</h2><p class="timeline-desc">Once approved, production begins. Turnaround is 10–21 business days. We deliver to your chosen address — and, if needed, we can ship to multiple addresses.</p></div>
-    </div>
+    <div class="path-cta"><a class="btn-outline" href="/en/kontakt">Get a quote →</a></div>
+  </article>
 </section>
-<section class="sub-cta"><a class="btn-dark" href="/en/kontakt">Get a quote →</a></section>
 </div>
 
 <footer class="site-footer">
