@@ -198,5 +198,14 @@
     });
   })();
 </script>
+<script id="zamow-utm">
+/* Uniforno: parametry kampanii z wejścia na stronę (utm_*, fbclid, gclid) przekazujemy do konfiguratora /zamow – panel liczy wtedy źródło zamówienia */
+(function(){var K='uniforno.utm',P=['utm_source','utm_medium','utm_campaign','utm_content','fbclid','gclid','gbraid','wbraid'],q=new URLSearchParams(location.search),c={},n=0;
+P.forEach(function(k){var v=q.get(k);if(v){c[k]=v.slice(0,200);n++}});
+try{if(n)sessionStorage.setItem(K,JSON.stringify(c));else c=JSON.parse(sessionStorage.getItem(K)||'{}')||{}}catch(e){}
+if(!Object.keys(c).length)return;
+document.querySelectorAll('a[href^="/zamow"]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.origin);if(!/^\/zamow(\/|$)/.test(u.pathname))return;
+Object.keys(c).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,c[k])});a.setAttribute('href',u.pathname+u.search+u.hash)})})();
+</script>
 </body>
 </html>
