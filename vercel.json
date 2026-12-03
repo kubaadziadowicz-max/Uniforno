@@ -1,6 +1,16 @@
 {
   "trailingSlash": false,
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/zamow",
+      "destination": "https://uniforno-panel.vercel.app/zamow"
+    },
+    {
+      "source": "/zamow/:path*",
+      "destination": "https://uniforno-panel.vercel.app/zamow/:path*"
+    }
+  ],
   "redirects": [
     {
       "source": "/odzież-firmowa-wroclaw",
