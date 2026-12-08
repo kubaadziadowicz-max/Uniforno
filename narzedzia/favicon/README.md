@@ -20,6 +20,10 @@ Komenda (uruchamiana z katalogu głównego repo, wymaga tylko Pillow) nadpisuje 
 ## Zmiany
 
 - **Kolory:** `fill` prostokąta `#tlo` (tło) i grupy `#kolor-znaku` (znak) w pliku źródłowym.
+- **Zaokrąglenie:** `rx` prostokąta `#tlo` (112 przy 512, ok. 22% boku). Favicony (`favicon.svg`, `favicon.ico`,
+  16/32 px) mają przezroczyste narożniki – Safari nie dokłada wtedy białej podkładki. `apple-touch-icon` i ikony
+  192/512 zostają pełnym kwadratem bez przezroczystości (iOS i Android same zaokrąglają ikony).
+- **Panel** (`uniforno-panel/public`) używa tych samych plików: `favicon.ico`, `favicon.svg`, 16/32 px i `apple-touch-icon`.
 - **Kształt:** `#znak` to litera „U” z Cormorant Garamond Bold zamieniona na krzywe, pogrubiona obrysem
   (`stroke-width`), mieszcząca się w kole 70% szerokości. `#znak-32` i `#znak-16` to osobne rysunki
   na siatce 32 i 16 px – zmieniaj je w pełnych pikselach, żeby krawędzie zostały ostre.

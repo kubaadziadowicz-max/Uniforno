@@ -7,6 +7,9 @@
 Wymaga tylko Pillow. Rozmiary 16 i 32 px powstają z rysunków #znak-16 i #znak-32,
 wszystkie pozostałe z wzorca #znak. favicon.svg jest responsywny: przy renderowaniu
 do 20 px pokazuje rysunek 16 px, do 40 px rysunek 32 px, powyżej wzorzec.
+
+Favicony (svg, ico, 16/32 png) mają zaokrąglone tło (rx prostokąta #tlo) z przezroczystymi
+narożnikami; apple-touch-icon i ikony 192/512 zostają pełnym, nieprzezroczystym kwadratem.
 """
 import argparse
 import json
@@ -177,26 +180,44 @@ def wczytaj_zrodlo(sciezka):
         p = sym.find("s:path", NS)
         znaki[sym.get("id")] = {"d": p.get("d"), "pole": float(sym.get("viewBox").split()[2]),
                                 "obrys": float(p.get("stroke-width", 0))}
-    tlo = root.find(".//s:rect[@id='tlo']", NS).get("fill")
+    rect = root.find(".//s:rect[@id='tlo']", NS)
     znak = root.find(".//s:g[@id='kolor-znaku']", NS).get("fill")
-    return znaki, tlo, znak
+    return znaki, rect.get("fill"), znak, float(rect.get("rx", 0))
 
 
-def rysuj(sym, rozmiar, tlo, znak):
+def zaokraglony_prostokat(s, r):
+    """Kontur kwadratu s×s z narożnikami o promieniu r (łuki jako krzywe Béziera)."""
+    c = r * 0.5523
+    return (f"M{r} 0H{s - r}C{s - r + c} 0 {s} {r - c} {s} {r}V{s - r}C{s} {s - r + c} {s - r + c} {s} {s - r} {s}"
+            f"H{r}C{r - c} {s} 0 {s - r + c} 0 {s - r}V{r}C0 {r - c} {r - c} 0 {r} 0Z")
+
+
+def rysuj(sym, rozmiar, tlo, znak, rx=0.0):
+    """rx = 0: pełny kwadrat RGB. rx > 0 (w jednostkach pola 512): RGBA z przezroczystymi narożnikami."""
     k = rozmiar / sym["pole"]
     kontury = [[(x * k, y * k) for x, y in kont] for kont in parse_path(sym["d"])]
-    img = Image.new("RGB", (rozmiar, rozmiar), rgb(tlo))
-    img.paste(Image.new("RGB", img.size, rgb(znak)), (0, 0), maska(rozmiar, kontury, sym["obrys"] * k))
-    return img
+    litera = maska(rozmiar, kontury, sym["obrys"] * k)
+    if not rx:
+        img = Image.new("RGB", (rozmiar, rozmiar), rgb(tlo))
+        img.paste(Image.new("RGB", img.size, rgb(znak)), (0, 0), litera)
+        return img
+    # przezroczyste piksele niosą kolor tła (alpha 0), żeby skalowanie nie dawało ciemnej obwódki
+    img = Image.new("RGBA", (rozmiar, rozmiar), rgb(tlo) + (0,))
+    tlo_img = Image.new("RGBA", img.size, rgb(tlo) + (255,))
+    tlo_img.putalpha(maska(rozmiar, parse_path(zaokraglony_prostokat(rozmiar, rx * rozmiar / 512))))
+    img = Image.alpha_composite(img, tlo_img)
+    znak_img = Image.new("RGBA", img.size, rgb(znak) + (255,))
+    znak_img.putalpha(litera)
+    return Image.alpha_composite(img, znak_img)
 
 
-def svg_responsywny(znaki, tlo, znak):
+def svg_responsywny(znaki, tlo, znak, rx):
     m, p32, p16 = znaki["znak"], znaki["znak-32"], znaki["znak-16"]
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
             '<style>.p32,.p16{display:none}'
             '@media (max-width:40px){.m{display:none}.p32{display:inline}}'
             '@media (max-width:20px){.p32{display:none}.p16{display:inline}}</style>'
-            f'<rect width="512" height="512" fill="{tlo}"/>'
+            f'<rect width="512" height="512" rx="{rx:g}" fill="{tlo}"/>'
             f'<g fill="{znak}">'
             f'<path class="m" d="{m["d"]}" stroke="{znak}" stroke-width="{m["obrys"]:g}" stroke-linejoin="round"/>'
             f'<path class="p32" transform="scale({512 / p32["pole"]:g})" d="{p32["d"]}"/>'
@@ -210,13 +231,16 @@ def main():
     ap.add_argument("--out", default=os.path.abspath(os.path.join(TU, "..", "..")))
     a = ap.parse_args()
 
-    znaki, tlo, znak = wczytaj_zrodlo(a.zrodlo)
+    znaki, tlo, znak, rx = wczytaj_zrodlo(a.zrodlo)
     os.makedirs(a.out, exist_ok=True)
     out = lambda nazwa: os.path.join(a.out, nazwa)
 
-    px16 = rysuj(znaki["znak-16"], 16, tlo, znak)
-    px32 = rysuj(znaki["znak-32"], 32, tlo, znak)
-    wzor = {s: rysuj(znaki["znak"], s, tlo, znak) for s in (48, 180, 192, 512)}
+    # favicony: zaokrąglone tło z przezroczystymi narożnikami
+    px16 = rysuj(znaki["znak-16"], 16, tlo, znak, rx)
+    px32 = rysuj(znaki["znak-32"], 32, tlo, znak, rx)
+    ico48 = rysuj(znaki["znak"], 48, tlo, znak, rx)
+    # ikony ekranu głównego (iOS, Android) i stary favicon.png: pełny kwadrat bez przezroczystości
+    wzor = {s: rysuj(znaki["znak"], s, tlo, znak) for s in (180, 192, 512)}
 
     px16.save(out("favicon-16x16.png"), optimize=True)
     px32.save(out("favicon-32x32.png"), optimize=True)
@@ -224,10 +248,10 @@ def main():
     wzor[192].save(out("favicon-192x192.png"), optimize=True)
     wzor[512].save(out("favicon-512x512.png"), optimize=True)
     wzor[512].save(out("favicon.png"), optimize=True)
-    wzor[48].save(out("favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)],
-                  append_images=[px16, px32])
+    ico48.save(out("favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)],
+               append_images=[px16, px32])
     with open(out("favicon.svg"), "w") as fh:
-        fh.write(svg_responsywny(znaki, tlo, znak))
+        fh.write(svg_responsywny(znaki, tlo, znak, rx))
     manifest = {
         "name": "Uniforno",
         "short_name": "Uniforno",
