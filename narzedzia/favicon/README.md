@@ -29,12 +29,12 @@ Komenda (uruchamiana z katalogu głównego repo, wymaga tylko Pillow) nadpisuje 
   na siatce 32 i 16 px – zmieniaj je w pełnych pikselach, żeby krawędzie zostały ostre.
 
 Nazwy plików są stałe (Google woli stały adres), więc po zmianie wystarczy wygenerować i wdrożyć.
-Tagi w `<head>` każdej strony:
+Tagi w `<head>` każdej strony (bez `rel="icon"` na 192/512 – Safari wziąłby do karty największą,
+nieprzezroczystą ikonę i dodał białą podkładkę; 192/512 są tylko w `site.webmanifest`):
 
 ```html
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 ```
