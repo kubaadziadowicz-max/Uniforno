@@ -13,9 +13,9 @@
   ],
   "redirects": [
     {
-      "source": "/odzież-firmowa-wroclaw",
+      "source": "/odzie%C5%BC-firmowa-wroclaw",
       "destination": "/odziez-firmowa-wroclaw",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/odziej-firmowa-wroclaw",
