@@ -196,7 +196,7 @@
 
   <!-- English mirror (/en/) — core pages -->
   <url>
-    <loc>https://uniforno.pl/en/</loc>
+    <loc>https://uniforno.pl/en</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
