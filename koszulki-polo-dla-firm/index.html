@@ -32,12 +32,24 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koszulki polo dla firm z logo — polska produkcja | Uniforno</title>
-<meta name="description" content="Koszulki polo dla firm z haftem i nadrukiem. Szyte w Polsce z dzianiny pique, zamówienia B2B od 30 sztuk, wycena w 24h. Sprawdź ofertę Uniforno.">
+<title>Koszulki polo dla firm z logo | Uniforno</title>
+<meta name="description" content="Koszulki polo dla firm z logo, szyte w Polsce z dzianiny pique, z haftem lub nadrukiem. Od 30 sztuk, na zapytanie. Napisz, a wycenę wyślemy w 24 godziny.">
 <link rel="canonical" href="https://uniforno.pl/koszulki-polo-dla-firm">
 <link rel="alternate" hreflang="pl" href="https://uniforno.pl/koszulki-polo-dla-firm">
 <link rel="alternate" hreflang="en" href="https://uniforno.pl/en/koszulki-polo-dla-firm">
 <link rel="alternate" hreflang="x-default" href="https://uniforno.pl/koszulki-polo-dla-firm">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uniforno">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Koszulki polo dla firm z logo">
+<meta property="og:description" content="Koszulki polo dla firm z logo, szyte w Polsce z dzianiny pique, z haftem lub nadrukiem. Od 30 sztuk, na zapytanie. Napisz, a wycenę wyślemy w 24 godziny.">
+<meta property="og:url" content="https://uniforno.pl/koszulki-polo-dla-firm">
+<meta property="og:image" content="https://uniforno.pl/images/og/uniforno-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stos złożonych bluz w kolorach ecru, beżowym, brązowym i oliwkowym na drewnianej ławce">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/cormorant-garamond-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -76,6 +88,11 @@
   .eyebrow::before { content: ''; display: block; width: 32px; height: 0.5px; background: var(--accent); }
   h1 { font-family: var(--font-display); font-size: clamp(44px, 5vw, 64px); font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
   h1 em { font-style: italic; color: var(--accent); }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
+  .btn-dark { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; background: var(--ink); color: var(--paper); padding: 14px 30px; text-decoration: none; display: inline-block; transition: background 0.2s, color 0.2s; }
+  .btn-dark:hover { background: var(--accent); color: var(--ink); }
+  .btn-outline { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--ink); border: 1px solid rgba(26,25,22,0.30); padding: 13px 30px; text-decoration: none; display: inline-block; transition: background 0.2s, border-color 0.2s; }
+  .btn-outline:hover { background: var(--warm); border-color: var(--ink); }
   .hero-desc { font-size: 16px; font-weight: 300; line-height: 1.75; color: var(--muted); }
   .hero-desc strong { color: var(--ink); font-weight: 400; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -86,6 +103,35 @@
   h2 { font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
   p { font-size: 15px; font-weight: 300; line-height: 1.75; color: var(--ink); margin-bottom: 14px; }
   p:last-child { margin-bottom: 0; }
+  .content-block p a { color: var(--accent); text-decoration: underline; }
+  /* FAQ (accordion) — komponent z /oferta/dla-firm */
+  .accordion { margin-top: 24px; }
+  .accordion-item { border: 0.5px solid var(--border); background: var(--paper); }
+  .accordion-item + .accordion-item { border-top: none; }
+  .accordion-header { width: 100%; display: flex; align-items: center; gap: 16px; padding: 22px 24px; background: none; border: none; cursor: pointer; text-align: left; font-family: var(--font-body); }
+  .accordion-icon { color: var(--accent); display: flex; flex-shrink: 0; }
+  .accordion-icon svg { width: 22px; height: 22px; }
+  .accordion-title { flex: 1; font-family: var(--font-display); font-size: 21px; font-weight: 500; color: var(--ink); line-height: 1.25; }
+  .accordion-chev { color: var(--accent); flex-shrink: 0; display: flex; transition: transform 0.3s ease; }
+  .accordion-chev svg { width: 22px; height: 22px; }
+  .accordion-item.open .accordion-chev { transform: rotate(180deg); }
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion-body-inner { padding: 0 24px 24px; }
+  .accordion-body-inner p { font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--muted); margin: 0; }
+  /* proces (timeline) — spójny z /proces i /oferta/dla-firm */
+  .timeline { max-width: 640px; margin: 24px auto 0; }
+  .timeline-step { display: grid; grid-template-columns: 60px 1fr; gap: 24px; }
+  .timeline-marker { display: flex; flex-direction: column; align-items: center; }
+  .timeline-icon { width: 60px; height: 60px; border-radius: 50%; border: 0.5px solid var(--border); background: var(--warm); display: flex; align-items: center; justify-content: center; color: var(--accent); flex-shrink: 0; }
+  .timeline-icon svg { width: 24px; height: 24px; }
+  .timeline-line { flex: 1; width: 0.5px; background: var(--border); margin: 10px 0; min-height: 20px; }
+  .timeline-step:last-child .timeline-line { display: none; }
+  .timeline-body { padding-bottom: 40px; padding-top: 6px; }
+  .timeline-step:last-child .timeline-body { padding-bottom: 0; }
+  .timeline-num { font-family: var(--font-display); font-size: 14px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
+  .timeline-title { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--ink); margin-bottom: 8px; line-height: 1.2; }
+  .timeline-desc { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+  @media (max-width: 900px) { .timeline-step { grid-template-columns: 48px 1fr; gap: 18px; } .timeline-icon { width: 48px; height: 48px; } .timeline-icon svg { width: 20px; height: 20px; } }
   .cta-section { padding: 100px 48px; background: var(--ink); color: var(--paper); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
   .cta-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
   .cta-eyebrow::before { content: ''; display: block; width: 32px; height: 0.5px; background: var(--accent); }
@@ -95,28 +141,44 @@
   .cta-desc { font-size: 15px; font-weight: 300; line-height: 1.7; color: rgba(245,242,235,0.7); }
   .btn-primary { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; background: var(--accent); color: var(--ink); padding: 14px 32px; text-decoration: none; display: inline-block; transition: background 0.2s, color 0.2s; }
   .btn-primary:hover { background: var(--paper); color: var(--ink); }
-  .btn-ghost { font-size: 13px; font-weight: 400; color: rgba(245,242,235,0.6); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
-  .btn-ghost:hover { color: var(--paper); }
-  .btn-ghost::after { content: '\2192'; }
-  .cta-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  footer { padding: 32px 48px; border-top: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
-  .footer-logo { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: 0.06em; }
-  .footer-logo span { color: var(--accent); }
+  .cta-actions { display: flex; gap: 14px 28px; align-items: center; flex-wrap: wrap; }
+  .cta-phone { font-family: var(--font-body); font-size: 15px; font-weight: 500; color: var(--paper); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: lining-nums tabular-nums; transition: color 0.2s; }
+  .cta-phone:hover { color: var(--accent); }
+  .cta-phone svg { width: 18px; height: 18px; color: var(--accent); flex-shrink: 0; }
   .footer-copy { font-size: 12px; font-weight: 300; color: var(--muted); }
-  .footer-links { display: flex; gap: 20px; }
-  .footer-links a { font-size: 12px; font-weight: 300; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--ink); }
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     .hero { grid-template-columns: 1fr; gap: 28px; padding: 120px 24px 60px; }
     .content { padding: 60px 24px; }
     .cta-section { grid-template-columns: 1fr; padding: 60px 24px; gap: 32px; }
-    footer { flex-direction: column; gap: 16px; padding: 24px; text-align: center; }
   }
   .see-also-list { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
   .see-also-list li a { font-size: 15px; font-weight: 400; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border-bottom: 0.5px solid var(--border); padding-bottom: 10px; width: 100%; transition: color 0.2s; }
   .see-also-list li a::before { content: '→'; color: var(--accent); font-size: 14px; flex-shrink: 0; }
   .see-also-list li a:hover { color: var(--accent); }
+  /* Formularz kontaktowy (Formspree) — komponent z /oferta/* */
+  .seg-form-wrap { max-width: 720px; margin: 0 auto; padding: 24px 48px 120px; }
+  .seg-form-label { font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--ink); margin-bottom: 24px; text-align: center; }
+  .form-grid { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  input, textarea, select { font-family: var(--font-body); font-size: 14px; font-weight: 300; background: #fbf9f4; color: var(--ink); border: 0.5px solid var(--border); padding: 12px 14px; outline: none; transition: border-color 0.2s; width: 100%; appearance: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 120px; }
+  .checkbox-row { display: flex; align-items: center; gap: 12px; }
+  .checkbox-row input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; flex-shrink: 0; border: 1.5px solid var(--muted); background: transparent; cursor: pointer; position: relative; transition: border-color 0.2s, background 0.2s; }
+  .checkbox-row input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink); }
+  .checkbox-row input[type="checkbox"]:checked::after { content: ''; position: absolute; left: 5px; top: 2px; width: 10px; height: 15px; border: 2.5px solid var(--paper); border-top: none; border-left: none; transform: rotate(45deg); }
+  .checkbox-row input[type="checkbox"]:focus { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+  .checkbox-row label { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 300; color: var(--muted); line-height: 1.5; }
+  .checkbox-row label a { color: var(--ink); }
+  .form-submit { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.08em; background: var(--ink); color: var(--paper); padding: 15px 32px; border: none; cursor: pointer; width: 100%; transition: background 0.2s, color 0.2s; }
+  .form-submit:hover { background: var(--accent); color: var(--ink); }
+  .form-success-box { display:none; padding: 32px; background: var(--warm); border-left: 2px solid var(--accent); }
+  .form-success-box .fs-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .form-success-box .fs-text { font-size: 15px; font-weight: 300; color: var(--muted); margin: 0; }
+  @media (max-width: 900px) { .seg-form-wrap { padding: 16px 24px 90px; } .form-row { grid-template-columns: 1fr; } }
   /* language switcher */
   .lang-switch { display: inline-flex; align-items: center; gap: 7px; margin-left: 22px; font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; }
   .lang-switch a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
@@ -150,90 +212,443 @@
   @media (max-width:360px){ .logo{font-size:19px} .lang-switch{gap:4px} .nav-order{padding:8px 9px} }
   @media (max-width:340px){ .logo{font-size:17px} .nav-order{font-size:11px;padding:7px 8px} }
 </style>
+<style id="uklad-css">
+  /* Wspólne menu, menu mobilne, stopka, okruszki i bloki treści (scripts/menu-stopka.py) */
+  .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav-links > li { position: relative; }
+  .nav-links a { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .has-dropdown > a { display: inline-flex; align-items: center; gap: 4px; }
+  .chev { width: 12px; height: 12px; transition: transform 0.25s; }
+  .has-dropdown:hover .chev, .has-dropdown:focus-within .chev { transform: rotate(180deg); }
+  .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 18px; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { opacity: 1; visibility: visible; }
+  .dropdown-inner { background: var(--paper); border: 0.5px solid var(--border); box-shadow: 0 20px 44px rgba(26,25,22,0.10); min-width: 250px; padding: 8px 0; }
+  .dropdown-inner a { display: block; padding: 11px 22px; font-size: 13px; color: var(--muted); white-space: nowrap; transition: color 0.2s, background 0.2s; }
+  .dropdown-inner a:hover { color: var(--ink); background: var(--warm); }
+  .dropdown-inner a.dd-all { border-top: 0.5px solid var(--border); margin-top: 6px; padding-top: 13px; color: var(--ink); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--ink); padding: 4px; line-height: 0; }
+  .nav-toggle svg { width: 26px; height: 26px; }
+  .menu-overlay { position: fixed; inset: 0; background: rgba(26,25,22,0.4); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .mobile-menu { position: fixed; top: 0; right: 0; bottom: 0; width: min(82vw, 340px); background: var(--paper); border-left: 0.5px solid var(--border); z-index: 200; transform: translateX(100%); visibility: hidden; transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s linear 0.32s; padding: 88px 32px 40px; display: flex; flex-direction: column; overflow-y: auto; }
+  .mobile-menu.open { transform: translateX(0); visibility: visible; box-shadow: -24px 0 60px rgba(26,25,22,0.10); transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s; }
+  .mobile-menu > a { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 15px 0; border-bottom: 0.5px solid var(--border); transition: color 0.2s; }
+  .mobile-menu > a:hover { color: var(--accent); }
+  .mobile-sub { display: flex; flex-direction: column; padding: 6px 0 10px; border-bottom: 0.5px solid var(--border); }
+  .mobile-sub a { font-family: var(--font-body); font-size: 14px; font-weight: 300; color: var(--muted); text-decoration: none; padding: 9px 0 9px 16px; transition: color 0.2s; }
+  .mobile-sub a:hover { color: var(--accent); }
+  .mobile-menu .mobile-cta { margin-top: 24px; background: var(--ink); color: var(--paper); font-family: var(--font-body); text-align: center; border: none; border-bottom: none; padding: 16px; font-size: 13px; letter-spacing: 0.06em; font-weight: 500; transition: background 0.2s, color 0.2s; }
+  .mobile-menu .mobile-cta:hover { background: var(--accent); color: var(--ink); }
+  .nav-close { position: absolute; top: 22px; right: 24px; background: none; border: none; cursor: pointer; color: var(--ink); line-height: 0; }
+  .nav-close svg { width: 24px; height: 24px; }
+  .site-footer { display: block; text-align: left; background: var(--ink); color: var(--paper); padding: 72px 48px 32px; border-top: 0.5px solid var(--border); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-logo-lg { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 22px; }
+  .footer-logo-lg span { color: var(--accent); }
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .footer-contact a, .footer-contact .footer-address { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--paper); }
+  .footer-contact svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+  .footer-cta { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; background: var(--accent); color: var(--ink); padding: 14px 28px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+  .footer-cta:hover { background: var(--paper); }
+  .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding: 48px 0; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .footer-col-title { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .footer-col a { font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; gap: 16px; flex-wrap: wrap; }
+  .footer-bottom .footer-copy, .footer-bottom a { font-size: 12px; font-weight: 300; color: rgba(245,242,235,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom a:hover { color: var(--paper); }
+  .okruszki { font-family: var(--font-body); font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.5; margin: 0 0 16px; }
+  .okruszki ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; }
+  .okruszki li { display: inline-flex; align-items: center; gap: 8px; color: #5f5b55; }
+  .okruszki li + li::before { content: '/'; color: var(--accent); }
+  .okruszki a { color: var(--ink); text-decoration: none; border-bottom: 0.5px solid rgba(26,25,22,0.25); transition: color 0.2s, border-color 0.2s; }
+  .okruszki a:hover { color: var(--accent); border-color: var(--accent); }
+  .zobacz-tez { max-width: 860px; margin: 0 auto; padding: 8px 48px 56px; }
+  .zobacz-tez h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
+  .zobacz-tez ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .zobacz-tez li a { font-size: 15px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; border-bottom: 0.5px solid var(--border); padding-bottom: 10px; width: 100%; transition: color 0.2s; }
+  .zobacz-tez li a::before { content: '\2192'; color: var(--accent); font-size: 14px; flex-shrink: 0; }
+  .zobacz-tez li a:hover { color: var(--accent); }
+  picture.img-wrap { display: contents; }
+  /* Bloki treści stron produktów, ofert i stron pod frazy */
+  .tabela { width: 100%; border-collapse: collapse; margin: 20px 0 10px; font-size: 14px; line-height: 1.5; }
+  .tabela th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); padding: 12px 14px; background: var(--warm); border-bottom: 1px solid var(--accent); }
+  .tabela td { padding: 12px 14px; border-bottom: 0.5px solid var(--border); color: var(--ink); font-weight: 300; vertical-align: top; }
+  .tabela td:first-child { font-weight: 500; }
+  .lista { list-style: none; margin: 16px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .lista li { position: relative; padding-left: 24px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--ink); }
+  .lista li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+  .lista li strong { font-weight: 500; }
+  .kroki { list-style: none; counter-reset: krok; margin: 20px 0 14px; padding: 0; display: grid; gap: 12px; }
+  .kroki li { counter-increment: krok; position: relative; padding: 18px 20px 18px 66px; border: 0.5px solid var(--border); background: #fbf9f4; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--ink); }
+  .kroki li::before { content: counter(krok, decimal-leading-zero); position: absolute; left: 20px; top: 15px; font-family: var(--font-display); font-size: 24px; color: var(--accent); }
+  .kroki li strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .faq { margin-top: 22px; }
+  .faq details { border: 0.5px solid var(--border); background: var(--paper); }
+  .faq details + details { border-top: none; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; width: 9px; height: 9px; flex-shrink: 0; margin-top: -5px; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); transition: transform 0.25s; }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: 5px; }
+  .faq details p { padding: 0 24px 22px; margin: 0; font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--ink); }
+  .figura { margin: 26px 0 10px; }
+  .figura img { display: block; width: 100%; height: auto; border: 0.5px solid var(--border); background: #f1ece1; }
+  .figura figcaption { font-size: 13px; font-weight: 300; line-height: 1.55; color: #5f5b55; margin-top: 10px; }
+  .figura-waska { max-width: 300px; }
+  .figury { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 10px; }
+  .figury .figura { margin: 0; }
+  .content-block p a, .prose p a, .lista a, .kroki a, .faq a, .tabela a, .zobacz-tez p a, .figura figcaption a, .prod-hero-desc a, .brand-hero-desc a, .sub-intro a, .hero-desc a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .content-block p a:hover, .prose p a:hover, .lista a:hover, .kroki a:hover, .faq a:hover, .prod-hero-desc a:hover, .brand-hero-desc a:hover, .sub-intro a:hover, .hero-desc a:hover { color: var(--accent); }
+  .prod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 22px 0 10px; }
+  .prod-card { display: flex; flex-direction: column; text-decoration: none; border: 0.5px solid var(--border); background: var(--paper); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(26,25,22,0.10); border-color: var(--accent); }
+  .prod-card-img { aspect-ratio: 1 / 1; background: #f1ece1; overflow: hidden; }
+  .prod-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .prod-card:hover .prod-card-img img { transform: scale(1.04); }
+  .prod-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .prod-card-name { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink); line-height: 1.15; }
+  .prod-card-desc { font-size: 13.5px; font-weight: 300; line-height: 1.6; color: #5f5b55; }
+  .przyciski { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+  .przyciski-srodek { justify-content: center; margin-top: 28px; }
+  .o-uniforno { background: var(--warm); padding: 32px 34px !important; border-bottom: none !important; }
+  .o-uniforno h2 { margin-bottom: 12px; }
+  .o-uniforno p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .wpis-daty { font-size: 13px !important; color: #5f5b55 !important; margin-top: 14px; margin-bottom: 0 !important; }
+  @media (max-width: 540px) { .o-uniforno { padding: 26px 22px !important; } }
+  @media (max-width: 900px) { .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (max-width: 540px) {
+    .tabela { font-size: 13px; } .tabela th, .tabela td { padding: 10px 8px; }
+    .faq summary { font-size: 19px; padding: 18px 18px; } .faq details p { padding: 0 18px 20px; }
+    .kroki li { padding: 16px 16px 16px 56px; } .kroki li::before { left: 16px; }
+    .figury { grid-template-columns: minmax(0, 1fr); }
+    .prod-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 980px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .site-footer { padding: 56px 24px 28px; }
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+  }
+  @media (max-width: 900px) { .zobacz-tez { padding: 4px 24px 44px; } }
+  @media (max-width: 620px) {
+    .footer-cols { gap: 30px 20px; padding: 36px 0; }
+    .footer-col a { font-size: 13.5px; }
+    .footer-top { flex-direction: column; gap: 28px; padding-bottom: 36px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  @media (max-width: 340px) { .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json" id="okruszki-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Uniforno",
+      "item": "https://uniforno.pl/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Koszulki polo dla firm",
+      "item": "https://uniforno.pl/koszulki-polo-dla-firm"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <nav>
   <a class="logo" href="/">Uniforn<span>o</span></a>
+  <ul class="nav-links">
+    <li><a href="/o-nas">O nas</a></li>
+    <li class="has-dropdown">
+      <a href="/oferta">Oferta <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        <a href="/marki-odziezowe">Dla marek odzieżowych</a>
+        <a href="/produkcja-merchu">Merch dla artystów i twórców</a>
+        <a href="/oferta/dla-firm">Dla całego zespołu</a>
+        <a href="/oferta/dla-gastronomii">Dla gastronomii i hoteli</a>
+        <a href="/oferta/dla-klubow-sportowych">Dla klubów sportowych</a>
+        <a href="/oferta/dla-eventow">Dla eventów i konferencji</a>
+        <a href="/oferta/dla-szkol">Dla szkół i uczelni</a>
+        <a href="/oferta/dla-agencji">Dla agencji</a>
+      </div></div>
+    </li>
+    <li class="has-dropdown">
+      <a href="/produkty">Produkty <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        <a href="/produkty/koszulka">T-shirt</a>
+        <a href="/produkty/longsleeve">Longsleeve</a>
+        <a href="/produkty/bluza-z-kapturem">Bluza z kapturem</a>
+        <a href="/produkty/crewneck">Crewneck</a>
+        <a href="/produkty/bluza-rozpinana">Bluza rozpinana</a>
+        <a href="/produkty/dresy">Spodnie dresowe</a>
+        <a class="dd-all" href="/produkty">Wszystkie produkty</a>
+      </div></div>
+    </li>
+    <li><a href="/realizacje">Realizacje</a></li>
+    <li><a href="/proces">Proces</a></li>
+    <li><a href="/blog">Blog</a></li>
+    <li><a href="/kontakt">Kontakt</a></li>
+  </ul>
   <div class="lang-switch"><span class="lang-cur">PL</span><span class="lang-sep">/</span><a href="/en/koszulki-polo-dla-firm">EN</a></div>
-  <div class="nav-actions"><a class="nav-cta" href="/#kontakt">Zapytaj o wycenę</a><a class="nav-order" href="/zamow">Zamów online</a></div>
+  <div class="nav-actions"><a class="nav-cta" href="/kontakt">Zapytaj o wycenę</a><a class="nav-order" href="/zamow">Zamów online</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Otwórz menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
 </nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="nav-close" id="nav-close" aria-label="Zamknij menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="/o-nas">O nas</a>
+  <a href="/oferta">Oferta</a>
+  <div class="mobile-sub">
+    <a href="/marki-odziezowe">Dla marek odzieżowych</a>
+    <a href="/produkcja-merchu">Merch dla artystów i twórców</a>
+    <a href="/oferta/dla-firm">Dla całego zespołu</a>
+    <a href="/oferta/dla-gastronomii">Dla gastronomii i hoteli</a>
+    <a href="/oferta/dla-klubow-sportowych">Dla klubów sportowych</a>
+    <a href="/oferta/dla-eventow">Dla eventów i konferencji</a>
+    <a href="/oferta/dla-szkol">Dla szkół i uczelni</a>
+    <a href="/oferta/dla-agencji">Dla agencji</a>
+  </div>
+  <a href="/produkty">Produkty</a>
+  <div class="mobile-sub">
+    <a href="/produkty/koszulka">T-shirt</a>
+    <a href="/produkty/longsleeve">Longsleeve</a>
+    <a href="/produkty/bluza-z-kapturem">Bluza z kapturem</a>
+    <a href="/produkty/crewneck">Crewneck</a>
+    <a href="/produkty/bluza-rozpinana">Bluza rozpinana</a>
+    <a href="/produkty/dresy">Spodnie dresowe</a>
+    <a href="/produkty">Wszystkie produkty</a>
+  </div>
+  <a href="/realizacje">Realizacje</a>
+  <a href="/proces">Proces</a>
+  <a href="/blog">Blog</a>
+  <a href="/kontakt">Kontakt</a>
+  <a class="mobile-cta" href="/kontakt">Zapytaj o wycenę</a>
+</div>
 
 <header class="hero">
   <div>
-    <div class="eyebrow">Polo · Dzianina pique · B2B · Made in Poland</div>
-    <h1>Koszulki polo dla firm —<br><em>logo firmy, polska produkcja</em></h1>
+    <div class="okruszki" role="navigation" aria-label="Okruszki"><ol><li><a href="/">Uniforno</a></li><li aria-current="page">Koszulki polo dla firm</li></ol></div>
+    <div class="eyebrow">Koszulki polo · Haft lub nadruk · Na zapytanie</div>
+    <h1>Koszulki polo <em>dla firm z logo</em></h1>
+    <div class="hero-actions">
+      <a class="btn-dark" href="/kontakt">Zapytaj o koszulki polo</a>
+      <a class="btn-outline" href="/zamow">Konfigurator innych produktów</a>
+    </div>
   </div>
   <div>
-    <div class="hero-desc"><strong>Odzież pracownicza buduje zaufanie od pierwszej sekundy kontaktu.</strong> Koszulki polo dla firm to strategiczna inwestycja w spójny i wysoce profesjonalny wizerunek. Uniforno dostarcza odzież codzienną i reprezentacyjną wyłącznie dla klientów biznesowych. Kategorycznie odrzucamy masowe, gotowe rozwiązania sprowadzane z Azji. Typowe t-shirty z katalogu po kilku praniach tracą symetrię i blakną. My kontrolujemy cały proces produkcyjny. Szyjemy wszystko od zera w naszej polskiej szwalni. Wykorzystujemy wyłącznie certyfikowane, polskie dzianiny typu pique o wysokiej gramaturze. Ten konkretny splot materiału gwarantuje doskonałą cyrkulację powietrza. Zapewnia również zachowanie idealnego fasonu przez wiele miesięcy intensywnego użytkowania. Każdy projekt tworzymy pod ścisłe, rygorystyczne wytyczne Twojego biznesu. Utrzymujemy pełną kontrolę nad krojeniem, szyciem i zdobieniem materiału. Realizujemy zamówienia firmowe, a nasza minimalna ilość wynosi równe 30 sztuk. Taki próg gwarantuje optymalizację procesu technologicznego i perfekcyjne wykończenie każdego egzemplarza. Twój zespół otrzymuje odzież dopasowaną do realnych warunków pracy. Wycena całego zlecenia jest całkowicie bezpłatna. Otrzymasz gotową ofertę wraz z terminem realizacji w zaledwie 24 godziny od złożenia zapytania.</div>
-    <div class="tags"><span class="tag">Polo z logo</span><span class="tag">Dzianina pique</span><span class="tag">Od 30 szt.</span><span class="tag">Polskie dzianiny</span><span class="tag">B2B</span></div>
+    <p class="hero-desc">Koszulki polo dla firm szyjemy w Polsce z dzianiny pique, z haftem albo nadrukiem logo, od 30 sztuk. Polo nie ma w konfiguratorze online: zamawiasz je przez zapytanie, a wycenę wysyłamy w ciągu 24 godzin.</p>
+    <div class="tags"><span class="tag">Polo z logo</span><span class="tag">Pique</span><span class="tag">Od 30 szt.</span><span class="tag">Na zapytanie</span></div>
   </div>
 </header>
 
 <main class="content">
   <div class="content-block">
-    <h2>Dlaczego polo, a nie zwykła koszulka?</h2>
-    <p>Polo to absolutny złoty środek w firmowym dress code. Stanowi idealny kompromis pomiędzy zwykłym t-shirtem a wizytową koszulą. Wygląda niezwykle profesjonalnie, całkowicie eliminując jednocześnie niewygodny obowiązek noszenia krawata. To ubiór, który skutecznie buduje autorytet, nie tworząc sztucznego dystansu pomiędzy pracownikiem a klientem.</p>
-    <p>Taki element garderoby sprawdza się znakomicie w absolutnie każdych warunkach. Polo zdaje trudny egzamin podczas pracy w nowoczesnym biurze. Idealnie nadaje się do działań w terenie i podczas bezpośredniego, codziennego kontaktu z kontrahentami. Stanowi również niezawodny wybór na branżowe eventy czy targi.</p>
-    <p>Koszulki polo dla firm to bezapelacyjna klasyka odzieży korporacyjnej. Ich ponadczasowy charakter to ogromna przewaga biznesowa. Ten krój zwyczajnie nie wychodzi z mody. Zabezpiecza wizerunek przedsiębiorstwa na lata, eliminując konieczność ciągłego przeprojektowywania ubrań personelu.</p>
-    <p>Sztywny, precyzyjnie uszyty kołnierzyk i charakterystyczne zapięcie na guziki błyskawicznie podnoszą rangę ubioru. Pracownik wyposażony w wysokiej klasy polo od razu budzi większy szacunek u partnerów biznesowych.</p>
+    <h2>Polo zamawiasz przez zapytanie</h2>
+    <p>Koszulki polo wyceniamy indywidualnie, bo nie ma ich w konfiguratorze. W zapytaniu napisz:</p>
+    <ul class="lista">
+  <li>ile sztuk potrzebujesz (minimum 30),</li>
+  <li>jakie kolory i rozmiary, także czy w zespole są kroje damskie i męskie,</li>
+  <li>jak ma wyglądać logo: haft czy nadruk i w którym miejscu,</li>
+  <li>na kiedy potrzebujesz polo.</li>
+</ul>
+    <p>Odpowiemy w ciągu 24 godzin. Koszulki i bluzy, które są w konfiguratorze, możesz od razu skonfigurować sam: zobacz <a href="/koszulki-firmowe-z-logo">koszulki z logo firmy</a> i <a href="/bluzy-firmowe">bluzy z logo</a>.</p>
+    <div class="figury"><figure class="figura"><picture class="img-wrap"><source type="image/webp" srcset="/images/polo-600.webp 600w, /images/polo.webp 1000w" sizes="(max-width: 540px) 100vw, 380px"><img src="/images/polo.png" alt="Beżowa koszulka polo z kołnierzykiem i zapięciem na guziki, widok z przodu" width="1000" height="1000" loading="lazy" decoding="async"></picture></figure><figure class="figura"><picture class="img-wrap"><source type="image/webp" srcset="/images/panel-firmy.webp 760w" sizes="(max-width: 540px) 100vw, 380px"><img src="/images/panel-firmy.png" alt="Mężczyzna w beżowej koszulce polo podwija rękaw w jasnym biurze" width="760" height="950" loading="lazy" decoding="async"></picture></figure></div>
   </div>
   <div class="content-block">
-    <h2>Haft czy nadruk na koszulce polo?</h2>
-    <p>Właściwa metoda znakowania decyduje o końcowym odbiorze marki. Dzianina pique posiada specyficzną, wypukłą strukturę siateczki. Ten materiał to naturalne środowisko dla klasycznego haftu komputerowego. Kołnierzyk w polo automatycznie kieruje wzrok rozmówcy na klatkę piersiową i perfekcyjnie eksponuje wyhaftowane logo.</p>
-    <p>Gruba, gęsta nić na splocie pique prezentuje się o wiele bardziej prestiżowo niż znakowanie na zwykłym, gładkim t-shircie. Haft to gwarancja najwyższej dostępnej trwałości. Wyszyty wzór wytrzymuje setki cykli prania przemysłowego. Nie pęka na mrozie i nie ulega odkształceniom pod wpływem temperatury żelazka.</p>
-    <p>Z kolei koszulki polo z nadrukiem firmowym rekomendujemy przy specyficznych, zaawansowanych projektach. To optymalne wyjście dla skomplikowanych grafik z płynnymi przejściami tonalnymi. Jeśli Twoja księga znaku wymaga odzwierciedlenia konkretnego gradientu, stosujemy niezawodne techniki cyfrowe. Trwały nadruk zachowuje pełną elastyczność oraz mocne nasycenie barw.</p>
-    <p>Bez względu na wybraną drogę technologiczną, dostarczamy bezbłędnie wykonane koszulki polo z logo. Doradzamy najlepsze rozwiązanie natychmiast po analizie pliku wektorowego. Wytrzymałe koszulki polo z logo firmy dla pracowników muszą sprostać wielomiesięcznej eksploatacji w zróżnicowanych warunkach i nie pozwalamy tu na błędy.</p>
+    <h2>Dlaczego polo, a nie T-shirt</h2>
+    <p>Polo to kompromis między T-shirtem a koszulą. Wygląda profesjonalnie, a nie wymaga marynarki ani krawata. Kołnierzyk i zapięcie na guziki od razu podnoszą rangę ubioru.</p>
+    <p>Sprawdza się w biurze, w terenie i w codziennym kontakcie z klientem, a także na targach i branżowych wydarzeniach. To klasyka odzieży firmowej, która nie wychodzi z mody, więc nie trzeba jej co sezon projektować od nowa.</p>
   </div>
   <div class="content-block">
-    <h2>Jak wygląda zamówienie?</h2>
-    <p>Szanujemy czas przedsiębiorców. Proces produkcyjny skondensowaliśmy do niezbędnego minimum. Działamy wyłącznie na rynku B2B. Utrzymujemy stałą, minimalną ilość 30 sztuk przy każdym uruchomieniu szwalni. To pozwala naszym technologom na rygorystyczne pilnowanie jakości.</p>
-    <p>Kontaktujesz się z nami i precyzyjnie określasz ramy całego projektu. Przesyłasz znak graficzny, wskazujesz kolory i opisujesz specyfikę pracy swojego personelu. My przejmujemy całą odpowiedzialność za realizację. Dobieramy odpowiednią gramaturę polskiej bawełny. Proponujemy najlepszy krój dla kobiet i mężczyzn w Twoim zespole. Ustalamy najskuteczniejszą metodę brandowania materiału.</p>
-    <p>Rzetelna wycena trafia na wskazaną skrzynkę e-mail w równe 24 godziny. Gwarantujemy całkowity brak ukrytych kosztów na późniejszych etapach. Po zatwierdzeniu szczegółów uruchamiamy maszyny krojcze i hafciarki. Koszulki polo dla firm produkujemy pod jednym dachem na terenie Polski. Pozwala to na ścisłą kontrolę każdego przeszycia.</p>
-    <p>Zapewniamy stuprocentową powtarzalność przy kolejnych, przyszłych zamówieniach Twojej firmy. Gotowa odzież trafia kurierem prosto do Twojej głównej siedziby.</p>
+    <h2>Haft czy nadruk na polo</h2>
+    <p>Dzianina pique ma wypukłą strukturę drobnej siateczki i jest naturalną bazą pod haft. Kołnierzyk kieruje wzrok na klatkę piersiową, więc wyszyte logo na piersi jest dobrze widoczne.</p>
+    <p>Nadruk polecamy przy grafikach z płynnymi przejściami kolorów albo gradientem, których nie da się dokładnie odwzorować nicią. Więcej o różnicach we wpisie <a href="/blog/haft-vs-nadruk-co-wybrac">Haft czy nadruk</a> i na stronie <a href="/koszulki-z-haftem-logo">koszulki z haftem logo</a>.</p>
   </div>
   <div class="content-block">
-    <h2>Dla kogo szyje Uniforno?</h2>
-    <p>Obsługujemy firmy z całej Polski — od Wrocławia po Warszawę i Trójmiasto. Nasza odzież wspiera biznesy, które budują silną przewagę konkurencyjną poprzez nienaganny profesjonalizm.</p>
-    <p>Współpracujemy z nowoczesnymi firmami z sektora technologicznego. Inżynierowie oprogramowania i zarządy software house'ów bardzo cenią przewiewność polskiej dzianiny pique. Regularnie zaopatrujemy zespoły handlowe w autoryzowanych salonach samochodowych. Doradcy klienta premium potrzebują odzieży, która doskonale układa się pod sportową marynarką. Koszulki polo z logo firmy świetnie spełniają to konkretne zadanie.</p>
-    <p>Produkcję powierzają nam czołowe agencje eventowe oraz firmy doradcze. Instruktorzy i obsługa wydarzeń biznesowych muszą stanowić spójną, łatwą do zidentyfikowania grupę. Nasze koszulki doskonale sprawdzają się w renomowanych klinikach medycyny estetycznej, u zarządców nieruchomości oraz w branży logistycznej.</p>
-    <p>Elegancki personel to jasny sygnał wiarygodności dla docelowego konsumenta. Dobrze skrojony ubiór to silny filar marketingu. Uniforno to bezpośredni partner dla menedżerów celujących w najwyższy rynkowy standard.</p>
-  </div>
-
-  <div class="content-block see-also">
-    <h2>Sprawdź też</h2>
-    <p>Uniforno szyje odzież premium dla różnych branż i potrzeb. Zobacz inne nasze specjalizacje:</p>
-    <ul class="see-also-list">
-      <li><a href="/koszulki-firmowe-z-logo">Koszulki firmowe z logo</a></li>
-      <li><a href="/koszulki-z-haftem-logo">Koszulki z haftem logo</a></li>
-      <li><a href="/bluzy-firmowe">Bluzy firmowe</a></li>
-      <li><a href="/koszulki-dla-pracownikow">Koszulki dla pracowników premium</a></li>
-    </ul>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+  <details><summary>Czy polo zamówię w konfiguratorze?</summary><p>Nie. Koszulki polo szyjemy tylko na zapytanie. Napisz do nas przez formularz albo zadzwoń, a wycenę dostaniesz w 24 godziny.</p></details>
+  <details><summary>Jakie jest minimum zamówienia?</summary><p>30 sztuk.</p></details>
+  <details><summary>Czy logo na polo lepiej wyhaftować?</summary><p>Na pique haft wygląda bardzo dobrze i jest trwały. Nadruk wybierz, jeśli logo ma gradienty albo dużo drobnych przejść kolorów.</p></details>
+  <details><summary>Jak wygląda płatność?</summary><p>Płacisz całość z góry przy zamówieniu, razem z wysyłką.</p></details>
+</div>
   </div>
 </main>
+
+<section class="zobacz-tez">
+  <h2>Zobacz też</h2>
+  <ul>
+    <li><a href="/koszulki-firmowe-z-logo">Koszulki z logo firmy</a></li>
+    <li><a href="/koszulki-z-haftem-logo">Koszulki z haftem logo</a></li>
+    <li><a href="/bluzy-firmowe">Bluzy z logo</a></li>
+    <li><a href="/oferta/dla-firm">Odzież firmowa z logo</a></li>
+  </ul>
+</section>
+
+<section class="seg-form-wrap" id="kontakt">
+  <div class="seg-form-label">Zapytaj o wycenę</div>
+  <form class="form-grid" id="kontakt-form" action="https://formspree.io/f/xeewojzo" method="POST">
+      <div class="form-row">
+        <div class="field"><label for="firma">Nazwa firmy lub marki</label><input type="text" id="firma" name="firma" placeholder="Twoja firma / marka" required></div>
+        <div class="field"><label for="imie">Imię i nazwisko</label><input type="text" id="imie" name="imie" placeholder="Anna Kowalska" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="anna@firma.pl" required></div>
+        <div class="field"><label for="telefon">Telefon</label><input type="tel" id="telefon" name="telefon" placeholder="+48 600 000 000"></div>
+      </div>
+      <div class="field"><label for="ilosc">Szacowana ilość sztuk</label>
+        <select id="ilosc" name="ilosc"><option value="">Wybierz przedział</option><option>30-100 sztuk</option><option>100-300 sztuk</option><option>300-1000 sztuk</option><option>Powyżej 1000 sztuk</option></select>
+      </div>
+      <div class="field"><label for="wiadomosc">Opowiedz nam o projekcie</label>
+        <textarea id="wiadomosc" name="wiadomosc" placeholder="Ile sztuk, kolory, rozmiary, haft czy nadruk, termin..." required></textarea>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="rodo" name="rodo" required>
+        <label for="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych przez Uniforno w celu odpowiedzi na zapytanie, zgodnie z <a href="/polityka-prywatnosci">Polityką Prywatności</a>.</label>
+      </div>
+      <input type="hidden" name="_subject" value="Zapytanie: Koszulki polo dla firm">
+      <input type="hidden" name="_next" value="https://uniforno.pl/dziekujemy">
+      <button type="submit" class="form-submit" id="form-submit-btn">Wyślij zapytanie →</button>
+    </form>
+    <div id="form-success" class="form-success-box">
+      <p class="fs-title">Dziękujemy!</p>
+      <p class="fs-text">Odezwiemy się w ciągu 24 godzin.</p>
+    </div>
+</section>
 
 <section class="cta-section">
   <div>
     <div class="cta-eyebrow">Zróbmy coś razem</div>
-    <h2 class="cta-headline">Polo, które<br><em>buduje autorytet</em></h2>
+    <h2 class="cta-headline">Koszulki polo<br><em>z logo Twojej firmy</em></h2>
   </div>
   <div class="cta-right">
-    <p class="cta-desc">Koszulki polo dla firm szyte w Polsce, z polskiej dzianiny pique premium. Od 30 sztuk, wycena bezpłatna w 24h, dostawa na terenie całego kraju.</p>
+    <p class="cta-desc">Napisz, ile koszulek polo potrzebujesz i jak ma wyglądać logo. Wycenę wyślemy w ciągu 24 godzin.</p>
     <div class="cta-actions">
-      <a class="btn-primary" href="/#kontakt">Zapytaj o wycenę</a>
-      <a class="btn-ghost" href="/realizacje">Zobacz realizacje</a>
+      <a class="btn-primary" href="#kontakt">Zapytaj o wycenę</a>
+      <a class="cta-phone" href="tel:+48780159705"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+48 780 159 705</a>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="footer-logo">Uniforn<span>o</span></div>
-  <div class="footer-copy">&copy; 2025 Uniforno. Polska produkcja, polska jakość.</div>
-  <div class="footer-links">
-    <a href="/polityka-prywatnosci">Polityka prywatności</a>
-    <a href="mailto:kontakt@uniforno.pl">kontakt@uniforno.pl</a>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-lg">Uniforn<span>o</span></div>
+        <div class="footer-contact">
+          <a href="tel:+48780159705">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +48 780 159 705
+          </a>
+          <a href="mailto:kontakt@uniforno.pl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            kontakt@uniforno.pl
+          </a>
+          <div class="footer-address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ul. Jesionowa 3, 55-011 Siechnice
+          </div>
+        </div>
+      </div>
+      <a class="footer-cta" href="/kontakt">Zapytaj o wycenę</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Firma</div>
+        <a href="/o-nas">O nas</a>
+        <a href="/oferta">Oferta</a>
+        <a href="/produkty">Produkty</a>
+        <a href="/realizacje">Realizacje</a>
+        <a href="/proces">Proces</a>
+        <a href="/blog">Blog</a>
+        <a href="/kontakt">Kontakt</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Dla kogo szyjemy</div>
+        <a href="/marki-odziezowe">Dla marek odzieżowych</a>
+        <a href="/produkcja-merchu">Merch dla artystów i twórców</a>
+        <a href="/oferta/dla-firm">Dla całego zespołu</a>
+        <a href="/oferta/dla-gastronomii">Dla gastronomii i hoteli</a>
+        <a href="/oferta/dla-klubow-sportowych">Dla klubów sportowych</a>
+        <a href="/oferta/dla-eventow">Dla eventów i konferencji</a>
+        <a href="/oferta/dla-szkol">Dla szkół i uczelni</a>
+        <a href="/oferta/dla-agencji">Dla agencji</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Co szyjemy</div>
+        <a href="/produkty/koszulka">T-shirt</a>
+        <a href="/produkty/longsleeve">Longsleeve</a>
+        <a href="/produkty/bluza-z-kapturem">Bluza z kapturem</a>
+        <a href="/produkty/crewneck">Crewneck</a>
+        <a href="/produkty/bluza-rozpinana">Bluza rozpinana</a>
+        <a href="/produkty/dresy">Spodnie dresowe</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Odzież z logo</div>
+        <a href="/bluzy-firmowe">Bluzy z logo</a>
+        <a href="/koszulki-firmowe-z-logo">Koszulki z logo firmy</a>
+        <a href="/koszulki-polo-dla-firm">Koszulki polo dla firm</a>
+        <a href="/koszulki-z-haftem-logo">Koszulki z haftem logo</a>
+        <a href="/odziez-firmowa-wroclaw">Odzież firmowa Wrocław</a>
+        <a href="/projektowanie-logo-dla-firmy">Projektowanie logo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Uniforno. Wszystkie prawa zastrzeżone.</div>
+      <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    </div>
   </div>
 </footer>
+
+<script>
+  (function() {
+    const form = document.getElementById('kontakt-form');
+    if (!form) return;
+    const btn = document.getElementById('form-submit-btn');
+    const success = document.getElementById('form-success');
+    const rodo = document.getElementById('rodo');
+    const rodoError = document.createElement('p');
+    rodoError.textContent = 'Zaznacz zgodę na przetwarzanie danych, aby wysłać formularz.';
+    rodoError.style.cssText = 'color:#c0392b; font-size:13px; margin-top:6px; display:none;';
+    rodo.closest('.checkbox-row').insertAdjacentElement('afterend', rodoError);
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!rodo.checked) { rodoError.style.display = 'block'; rodo.closest('.checkbox-row').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      rodoError.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'Wysyłanie…';
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (response.ok) { window.location.href = (form.querySelector('input[name="_next"]') || {}).value || 'https://uniforno.pl/dziekujemy'; }
+        else { btn.disabled = false; btn.textContent = 'Wyślij zapytanie →'; alert('Coś poszło nie tak. Spróbuj ponownie lub napisz na kontakt@uniforno.pl'); }
+      } catch (err) { btn.disabled = false; btn.textContent = 'Wyślij zapytanie →'; alert('Błąd połączenia. Spróbuj ponownie lub napisz na kontakt@uniforno.pl'); }
+    });
+  })();
+  document.querySelectorAll('.accordion-header').forEach(function(h){
+    h.addEventListener('click', function(){
+      var item = h.closest('.accordion-item');
+      var body = item.querySelector('.accordion-body');
+      var open = item.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.style.maxHeight = open ? (body.scrollHeight + 'px') : '';
+    });
+  });
+</script>
 
 <!-- Cookie consent banner -->
 <style>
@@ -312,6 +727,21 @@ try{if(n)sessionStorage.setItem(K,JSON.stringify(c));else c=JSON.parse(sessionSt
 if(!Object.keys(c).length)return;
 document.querySelectorAll('a[href^="/zamow"]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.origin);if(!/^\/zamow(\/|$)/.test(u.pathname))return;
 Object.keys(c).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,c[k])});a.setAttribute('href',u.pathname+u.search+u.hash)})})();
+</script>
+<script id="uklad-js">
+  (function() {
+    var toggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('mobile-menu');
+    var overlay = document.getElementById('menu-overlay');
+    var closeBtn = document.getElementById('nav-close');
+    if (!toggle || !menu || !overlay) return;
+    var open = function() { menu.classList.add('open'); overlay.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+    var close = function() { menu.classList.remove('open'); overlay.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    toggle.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', close); });
+  })();
 </script>
 </body>
 </html>

@@ -32,12 +32,24 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dresy — spodnie dresowe szyte pod Twój projekt | Uniforno</title>
-<meta name="description" content="Spodnie dresowe z gęstej dzianiny — miękkie i trwałe, szyte pod Twój projekt.">
+<title>Spodnie dresowe z logo na zamówienie | Uniforno</title>
+<meta name="description" content="Spodnie dresowe z logo, szyte od zera w Polsce z dresówki 330-440 g, w luźnym kroju ze ściągaczem. Haft lub nadruk na nogawce. Od 30 sztuk, cena online.">
 <link rel="canonical" href="https://uniforno.pl/produkty/dresy">
 <link rel="alternate" hreflang="pl" href="https://uniforno.pl/produkty/dresy">
 <link rel="alternate" hreflang="en" href="https://uniforno.pl/en/produkty/dresy">
 <link rel="alternate" hreflang="x-default" href="https://uniforno.pl/produkty/dresy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uniforno">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Spodnie dresowe z logo na zamówienie">
+<meta property="og:description" content="Spodnie dresowe z logo, szyte od zera w Polsce z dresówki 330-440 g, w luźnym kroju ze ściągaczem. Haft lub nadruk na nogawce. Od 30 sztuk, cena online.">
+<meta property="og:url" content="https://uniforno.pl/produkty/dresy">
+<meta property="og:image" content="https://uniforno.pl/images/og/uniforno-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stos złożonych bluz w kolorach ecru, beżowym, brązowym i oliwkowym na drewnianej ławce">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/cormorant-garamond-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -129,13 +141,7 @@
   .make-panel-inner { background: var(--warm); border: 0.5px solid var(--border); padding: 52px 40px; text-align: center; }
   .make-panel-title { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 500; color: var(--ink); margin-bottom: 14px; line-height: 1.15; }
   .make-panel-text { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
-  footer { padding: 32px 48px; border-top: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
-  .footer-logo { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: 0.06em; }
-  .footer-logo span { color: var(--accent); }
   .footer-copy { font-size: 12px; font-weight: 300; color: var(--muted); }
-  .footer-links { display: flex; gap: 20px; }
-  .footer-links a { font-size: 12px; font-weight: 300; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--ink); }
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     .prod-hero { grid-template-columns: 1fr; gap: 28px; padding: 110px 24px 40px; }
@@ -144,7 +150,6 @@
     .make-panel-inner { padding: 40px 24px; }
     .seg-form-wrap { padding: 16px 24px 40px; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 16px; padding: 24px; text-align: center; }
   }
   /* language switcher */
   .lang-switch { display: inline-flex; align-items: center; gap: 7px; margin-left: 22px; font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; }
@@ -179,51 +184,314 @@
   @media (max-width:360px){ .logo{font-size:19px} .lang-switch{gap:4px} .nav-order{padding:8px 9px} }
   @media (max-width:340px){ .logo{font-size:17px} .nav-order{font-size:11px;padding:7px 8px} }
 </style>
+<style id="uklad-css">
+  /* Wspólne menu, menu mobilne, stopka, okruszki i bloki treści (scripts/menu-stopka.py) */
+  .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav-links > li { position: relative; }
+  .nav-links a { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .has-dropdown > a { display: inline-flex; align-items: center; gap: 4px; }
+  .chev { width: 12px; height: 12px; transition: transform 0.25s; }
+  .has-dropdown:hover .chev, .has-dropdown:focus-within .chev { transform: rotate(180deg); }
+  .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 18px; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { opacity: 1; visibility: visible; }
+  .dropdown-inner { background: var(--paper); border: 0.5px solid var(--border); box-shadow: 0 20px 44px rgba(26,25,22,0.10); min-width: 250px; padding: 8px 0; }
+  .dropdown-inner a { display: block; padding: 11px 22px; font-size: 13px; color: var(--muted); white-space: nowrap; transition: color 0.2s, background 0.2s; }
+  .dropdown-inner a:hover { color: var(--ink); background: var(--warm); }
+  .dropdown-inner a.dd-all { border-top: 0.5px solid var(--border); margin-top: 6px; padding-top: 13px; color: var(--ink); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--ink); padding: 4px; line-height: 0; }
+  .nav-toggle svg { width: 26px; height: 26px; }
+  .menu-overlay { position: fixed; inset: 0; background: rgba(26,25,22,0.4); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .mobile-menu { position: fixed; top: 0; right: 0; bottom: 0; width: min(82vw, 340px); background: var(--paper); border-left: 0.5px solid var(--border); z-index: 200; transform: translateX(100%); visibility: hidden; transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s linear 0.32s; padding: 88px 32px 40px; display: flex; flex-direction: column; overflow-y: auto; }
+  .mobile-menu.open { transform: translateX(0); visibility: visible; box-shadow: -24px 0 60px rgba(26,25,22,0.10); transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s; }
+  .mobile-menu > a { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 15px 0; border-bottom: 0.5px solid var(--border); transition: color 0.2s; }
+  .mobile-menu > a:hover { color: var(--accent); }
+  .mobile-sub { display: flex; flex-direction: column; padding: 6px 0 10px; border-bottom: 0.5px solid var(--border); }
+  .mobile-sub a { font-family: var(--font-body); font-size: 14px; font-weight: 300; color: var(--muted); text-decoration: none; padding: 9px 0 9px 16px; transition: color 0.2s; }
+  .mobile-sub a:hover { color: var(--accent); }
+  .mobile-menu .mobile-cta { margin-top: 24px; background: var(--ink); color: var(--paper); font-family: var(--font-body); text-align: center; border: none; border-bottom: none; padding: 16px; font-size: 13px; letter-spacing: 0.06em; font-weight: 500; transition: background 0.2s, color 0.2s; }
+  .mobile-menu .mobile-cta:hover { background: var(--accent); color: var(--ink); }
+  .nav-close { position: absolute; top: 22px; right: 24px; background: none; border: none; cursor: pointer; color: var(--ink); line-height: 0; }
+  .nav-close svg { width: 24px; height: 24px; }
+  .site-footer { display: block; text-align: left; background: var(--ink); color: var(--paper); padding: 72px 48px 32px; border-top: 0.5px solid var(--border); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-logo-lg { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 22px; }
+  .footer-logo-lg span { color: var(--accent); }
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .footer-contact a, .footer-contact .footer-address { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--paper); }
+  .footer-contact svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+  .footer-cta { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; background: var(--accent); color: var(--ink); padding: 14px 28px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+  .footer-cta:hover { background: var(--paper); }
+  .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding: 48px 0; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .footer-col-title { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .footer-col a { font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; gap: 16px; flex-wrap: wrap; }
+  .footer-bottom .footer-copy, .footer-bottom a { font-size: 12px; font-weight: 300; color: rgba(245,242,235,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom a:hover { color: var(--paper); }
+  .okruszki { font-family: var(--font-body); font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.5; margin: 0 0 16px; }
+  .okruszki ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; }
+  .okruszki li { display: inline-flex; align-items: center; gap: 8px; color: #5f5b55; }
+  .okruszki li + li::before { content: '/'; color: var(--accent); }
+  .okruszki a { color: var(--ink); text-decoration: none; border-bottom: 0.5px solid rgba(26,25,22,0.25); transition: color 0.2s, border-color 0.2s; }
+  .okruszki a:hover { color: var(--accent); border-color: var(--accent); }
+  .zobacz-tez { max-width: 860px; margin: 0 auto; padding: 8px 48px 56px; }
+  .zobacz-tez h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
+  .zobacz-tez ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .zobacz-tez li a { font-size: 15px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; border-bottom: 0.5px solid var(--border); padding-bottom: 10px; width: 100%; transition: color 0.2s; }
+  .zobacz-tez li a::before { content: '\2192'; color: var(--accent); font-size: 14px; flex-shrink: 0; }
+  .zobacz-tez li a:hover { color: var(--accent); }
+  picture.img-wrap { display: contents; }
+  /* Bloki treści stron produktów, ofert i stron pod frazy */
+  .tabela { width: 100%; border-collapse: collapse; margin: 20px 0 10px; font-size: 14px; line-height: 1.5; }
+  .tabela th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); padding: 12px 14px; background: var(--warm); border-bottom: 1px solid var(--accent); }
+  .tabela td { padding: 12px 14px; border-bottom: 0.5px solid var(--border); color: var(--ink); font-weight: 300; vertical-align: top; }
+  .tabela td:first-child { font-weight: 500; }
+  .lista { list-style: none; margin: 16px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .lista li { position: relative; padding-left: 24px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--ink); }
+  .lista li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+  .lista li strong { font-weight: 500; }
+  .kroki { list-style: none; counter-reset: krok; margin: 20px 0 14px; padding: 0; display: grid; gap: 12px; }
+  .kroki li { counter-increment: krok; position: relative; padding: 18px 20px 18px 66px; border: 0.5px solid var(--border); background: #fbf9f4; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--ink); }
+  .kroki li::before { content: counter(krok, decimal-leading-zero); position: absolute; left: 20px; top: 15px; font-family: var(--font-display); font-size: 24px; color: var(--accent); }
+  .kroki li strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .faq { margin-top: 22px; }
+  .faq details { border: 0.5px solid var(--border); background: var(--paper); }
+  .faq details + details { border-top: none; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; width: 9px; height: 9px; flex-shrink: 0; margin-top: -5px; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); transition: transform 0.25s; }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: 5px; }
+  .faq details p { padding: 0 24px 22px; margin: 0; font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--ink); }
+  .figura { margin: 26px 0 10px; }
+  .figura img { display: block; width: 100%; height: auto; border: 0.5px solid var(--border); background: #f1ece1; }
+  .figura figcaption { font-size: 13px; font-weight: 300; line-height: 1.55; color: #5f5b55; margin-top: 10px; }
+  .figura-waska { max-width: 300px; }
+  .figury { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 10px; }
+  .figury .figura { margin: 0; }
+  .content-block p a, .prose p a, .lista a, .kroki a, .faq a, .tabela a, .zobacz-tez p a, .figura figcaption a, .prod-hero-desc a, .brand-hero-desc a, .sub-intro a, .hero-desc a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .content-block p a:hover, .prose p a:hover, .lista a:hover, .kroki a:hover, .faq a:hover, .prod-hero-desc a:hover, .brand-hero-desc a:hover, .sub-intro a:hover, .hero-desc a:hover { color: var(--accent); }
+  .prod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 22px 0 10px; }
+  .prod-card { display: flex; flex-direction: column; text-decoration: none; border: 0.5px solid var(--border); background: var(--paper); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(26,25,22,0.10); border-color: var(--accent); }
+  .prod-card-img { aspect-ratio: 1 / 1; background: #f1ece1; overflow: hidden; }
+  .prod-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .prod-card:hover .prod-card-img img { transform: scale(1.04); }
+  .prod-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .prod-card-name { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink); line-height: 1.15; }
+  .prod-card-desc { font-size: 13.5px; font-weight: 300; line-height: 1.6; color: #5f5b55; }
+  .przyciski { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+  .przyciski-srodek { justify-content: center; margin-top: 28px; }
+  .o-uniforno { background: var(--warm); padding: 32px 34px !important; border-bottom: none !important; }
+  .o-uniforno h2 { margin-bottom: 12px; }
+  .o-uniforno p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .wpis-daty { font-size: 13px !important; color: #5f5b55 !important; margin-top: 14px; margin-bottom: 0 !important; }
+  @media (max-width: 540px) { .o-uniforno { padding: 26px 22px !important; } }
+  @media (max-width: 900px) { .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (max-width: 540px) {
+    .tabela { font-size: 13px; } .tabela th, .tabela td { padding: 10px 8px; }
+    .faq summary { font-size: 19px; padding: 18px 18px; } .faq details p { padding: 0 18px 20px; }
+    .kroki li { padding: 16px 16px 16px 56px; } .kroki li::before { left: 16px; }
+    .figury { grid-template-columns: minmax(0, 1fr); }
+    .prod-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 980px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .site-footer { padding: 56px 24px 28px; }
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+  }
+  @media (max-width: 900px) { .zobacz-tez { padding: 4px 24px 44px; } }
+  @media (max-width: 620px) {
+    .footer-cols { gap: 30px 20px; padding: 36px 0; }
+    .footer-col a { font-size: 13.5px; }
+    .footer-top { flex-direction: column; gap: 28px; padding-bottom: 36px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  @media (max-width: 340px) { .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json" id="okruszki-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Uniforno",
+      "item": "https://uniforno.pl/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Produkty",
+      "item": "https://uniforno.pl/produkty"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Spodnie dresowe",
+      "item": "https://uniforno.pl/produkty/dresy"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <nav>
   <a class="logo" href="/">Uniforn<span>o</span></a>
+  <ul class="nav-links">
+    <li><a href="/o-nas">O nas</a></li>
+    <li class="has-dropdown">
+      <a href="/oferta">Oferta <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        <a href="/marki-odziezowe">Dla marek odzieżowych</a>
+        <a href="/produkcja-merchu">Merch dla artystów i twórców</a>
+        <a href="/oferta/dla-firm">Dla całego zespołu</a>
+        <a href="/oferta/dla-gastronomii">Dla gastronomii i hoteli</a>
+        <a href="/oferta/dla-klubow-sportowych">Dla klubów sportowych</a>
+        <a href="/oferta/dla-eventow">Dla eventów i konferencji</a>
+        <a href="/oferta/dla-szkol">Dla szkół i uczelni</a>
+        <a href="/oferta/dla-agencji">Dla agencji</a>
+      </div></div>
+    </li>
+    <li class="has-dropdown">
+      <a href="/produkty">Produkty <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        <a href="/produkty/koszulka">T-shirt</a>
+        <a href="/produkty/longsleeve">Longsleeve</a>
+        <a href="/produkty/bluza-z-kapturem">Bluza z kapturem</a>
+        <a href="/produkty/crewneck">Crewneck</a>
+        <a href="/produkty/bluza-rozpinana">Bluza rozpinana</a>
+        <a href="/produkty/dresy">Spodnie dresowe</a>
+        <a class="dd-all" href="/produkty">Wszystkie produkty</a>
+      </div></div>
+    </li>
+    <li><a href="/realizacje">Realizacje</a></li>
+    <li><a href="/proces">Proces</a></li>
+    <li><a href="/blog">Blog</a></li>
+    <li><a href="/kontakt">Kontakt</a></li>
+  </ul>
   <div class="lang-switch"><span class="lang-cur">PL</span><span class="lang-sep">/</span><a href="/en/produkty/dresy">EN</a></div>
-  <div class="nav-actions"><a class="nav-cta" href="#kontakt">Zapytaj o wycenę</a><a class="nav-order" href="/zamow">Zamów online</a></div>
+  <div class="nav-actions"><a class="nav-cta" href="/kontakt">Zapytaj o wycenę</a><a class="nav-order" href="/zamow">Zamów online</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Otwórz menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
 </nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="nav-close" id="nav-close" aria-label="Zamknij menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="/o-nas">O nas</a>
+  <a href="/oferta">Oferta</a>
+  <div class="mobile-sub">
+    <a href="/marki-odziezowe">Dla marek odzieżowych</a>
+    <a href="/produkcja-merchu">Merch dla artystów i twórców</a>
+    <a href="/oferta/dla-firm">Dla całego zespołu</a>
+    <a href="/oferta/dla-gastronomii">Dla gastronomii i hoteli</a>
+    <a href="/oferta/dla-klubow-sportowych">Dla klubów sportowych</a>
+    <a href="/oferta/dla-eventow">Dla eventów i konferencji</a>
+    <a href="/oferta/dla-szkol">Dla szkół i uczelni</a>
+    <a href="/oferta/dla-agencji">Dla agencji</a>
+  </div>
+  <a href="/produkty">Produkty</a>
+  <div class="mobile-sub">
+    <a href="/produkty/koszulka">T-shirt</a>
+    <a href="/produkty/longsleeve">Longsleeve</a>
+    <a href="/produkty/bluza-z-kapturem">Bluza z kapturem</a>
+    <a href="/produkty/crewneck">Crewneck</a>
+    <a href="/produkty/bluza-rozpinana">Bluza rozpinana</a>
+    <a href="/produkty/dresy">Spodnie dresowe</a>
+    <a href="/produkty">Wszystkie produkty</a>
+  </div>
+  <a href="/realizacje">Realizacje</a>
+  <a href="/proces">Proces</a>
+  <a href="/blog">Blog</a>
+  <a href="/kontakt">Kontakt</a>
+  <a class="mobile-cta" href="/kontakt">Zapytaj o wycenę</a>
+</div>
 
 <header class="prod-hero">
-  <div class="prod-hero-media"><img src="/images/dresy.png" alt="Dresy premium — Uniforno, szyte w Polsce" width="1000" height="1000"></div>
+  <div class="prod-hero-media"><picture class="img-wrap"><source type="image/webp" srcset="/images/dresy-600.webp 600w, /images/dresy.webp 1000w" sizes="(max-width: 900px) 100vw, 532px"><img src="/images/dresy.png" alt="Grafitowe spodnie dresowe ze sznurkiem w pasie i ściągaczami na nogawkach, widok z przodu" width="1000" height="1000" fetchpriority="high"></picture></div>
   <div class="prod-hero-text">
-    <div class="eyebrow">Produkt · Szyte w Polsce · Pod Twój projekt</div>
-    <h1>Dresy</h1>
-    <p class="prod-hero-desc">Spodnie dresowe z gęstej dzianiny — miękkie i trwałe, szyte pod Twój projekt.</p>
+    <div class="okruszki" role="navigation" aria-label="Okruszki"><ol><li><a href="/">Uniforno</a></li><li><a href="/produkty">Produkty</a></li><li aria-current="page">Spodnie dresowe</li></ol></div>
+    <div class="eyebrow">Produkt · Szyte w Polsce · Od 30 sztuk</div>
+    <h1>Spodnie dresowe z logo na zamówienie</h1>
+    <p class="prod-hero-desc">Spodnie dresowe z logo szyjemy od zera w Polsce, z dresówki 330-440 g, w luźnym kroju relaxed ze ściągaczem. Pasują do kompletu z bluzą dla marek, merchu, firm i klubów, od 30 sztuk na wzór. Cenę za sztukę widzisz od razu w <a href="/zamow">konfiguratorze</a>.</p>
     <div class="prod-hero-actions">
-      <a class="btn-dark" href="/zamow?produkt=joggers">Skonfiguruj i zamów</a>
-      <a class="btn-outline" href="#kontakt">Zapytaj o wycenę</a>
-      <a class="prod-hero-link" href="/produkty">Wszystkie produkty</a>
+      <a class="btn-dark" href="/zamow?produkt=joggers">Skonfiguruj spodnie dresowe</a>
+      <a class="btn-outline" href="/kontakt">Zapytaj o wycenę</a>
     </div>
   </div>
 </header>
 
 <main class="content">
   <div class="content-block">
-    <h2>Warianty</h2>
-    <div class="variants">
-      <div class="variant-card"><div class="variant-name">Oversize</div><div class="variant-desc">Swobodny, luźniejszy fason.</div></div>
-      <div class="variant-card"><div class="variant-name">Regular</div><div class="variant-desc">Klasyczny, dopasowany krój.</div></div>
-    </div>
+    <h2>Materiały</h2>
+    <p>Spodnie dresowe szyjemy z tych samych dresówek co bluzy, więc łatwo skompletować z nimi dres w jednym kolorze i materiale.</p>
+    <table class="tabela">
+  <thead><tr><th scope="col">Materiał</th><th scope="col">Gramatura</th><th scope="col">Skład</th><th scope="col">W spodniach</th></tr></thead>
+  <tbody>
+    <tr><td>Dresówka drapana</td><td>330 g</td><td>80% bawełna, 20% poliester</td><td>Ciepłe od środka, najlżejsze z czterech</td></tr>
+    <tr><td>Dresówka heavyweight</td><td>400 g</td><td>100% bawełna</td><td>Cięższe, z meszkiem, z samej bawełny</td></tr>
+    <tr><td>Pętelka heavyweight</td><td>400 g</td><td>90% bawełna, 10% poliester</td><td>Przewiewne, dobre na cieplejsze miesiące</td></tr>
+    <tr><td>Dresówka niedrapana</td><td>440 g</td><td>100% bawełna</td><td>Ciężkie i sztywniejsze, wyraźnie układają się na butach</td></tr>
+  </tbody>
+</table>
+    <div class="figury"><figure class="figura"><picture class="img-wrap"><source type="image/webp" srcset="/images/panel-instytucje.webp 760w" sizes="(max-width: 540px) 100vw, 380px"><img src="/images/panel-instytucje.png" alt="Grupa młodych osób w dresach, m.in. w beżowych spodniach dresowych i bluzie, idzie ulicą miasta" width="760" height="950" loading="lazy" decoding="async"></picture></figure><figure class="figura"><picture class="img-wrap"><source type="image/webp" srcset="/images/panel-marki.webp 760w" sizes="(max-width: 540px) 100vw, 380px"><img src="/images/panel-marki.png" alt="Dłonie układające beżową dzianinę przy wieszaku z bluzami, obok rolki materiału i próbniki dzianin" width="760" height="950" loading="lazy" decoding="async"></picture></figure></div>
   </div>
   <div class="content-block">
-    <h2>Materiały i produkcja</h2>
-    <ul class="mat-list">
-      <li><strong>Premium materiały.</strong> Dzianiny o wysokiej gramaturze — dokładną gramaturę dobieramy pod produkt.</li>
-      <li><strong>Materiał na zamówienie.</strong> Przy zamówieniach od 100 sztuk produkujemy materiał na zamówienie — własna gramatura i kolor.</li>
-      <li><strong>Produkcja w Polsce.</strong> W całości u nas, od podstaw, z kontrolą każdego etapu.</li>
-      <li><strong>Znakowanie.</strong> Haft oraz nadruk (DTG, DTF, sitodruk) — dobrane pod projekt.</li>
-    </ul>
+    <h2>Kroje</h2>
+    <p>Spodnie mają jeden krój: <strong>relaxed</strong>, czyli luźne nogawki zakończone ściągaczem. Długość spodni i szerokość w biodrach zmienisz co 1 cm bez dodatkowej opłaty. Zmiana obejmuje wszystkie rozmiary wzoru.</p>
   </div>
   <div class="content-block">
-    <h2>Wyceń swój projekt</h2>
-    <p>Napisz, co chcesz stworzyć — rodzaj produktu, ilość i sposób znakowania. Przygotujemy bezpłatną, niezobowiązującą wycenę w 24 godziny, pod własną markę, kolekcję lub odzież firmową.</p>
+    <h2>Rozmiary</h2>
+    <p>Szyjemy rozmiary XS-3XL. Tabela rozmiarów spodni podaje długość, pas, biodra, długość wewnętrzną nogawki i ściągacz nogawki. Minimum to 30 par na wzór. Rozmiary łączysz według nakładu: do 3 rozmiarów przy 30-49 parach, do 5 przy 50-99, od 100 par bez limitu.</p>
+    <p>Wszystkie wymiary znajdziesz w <a href="/zamow/tabele-rozmiarow.pdf">tabeli rozmiarów (PDF)</a>.</p>
+  </div>
+  <div class="content-block">
+    <h2>Nadruk i haft</h2>
+    <p>Na spodniach znakujemy nogawki: lewą lub prawą, z przodu albo z tyłu, w pasie między kieszenią a ściągaczem. Grafika mieści się w polu do 12 x 12 cm. Jedno miejsce jest w cenie, każde kolejne jest płatne dodatkowo.</p>
+    <p>Logo na nogawce możesz też wyhaftować: haft mały do 7 x 7 cm albo średni do 10 x 10 cm, do 6 kolorów nici.</p>
+  </div>
+  <div class="content-block">
+    <h2>Metki i wykończenie</h2>
+    <p>Twoje metki wszywamy bez dodatkowych kosztów, a produkcja startuje po ich otrzymaniu. Do wyboru masz też metkę Uniforno albo metkę z Twoim logo, którą zrobimy. Metka ze składem jest zawsze, metka wisząca to płatna opcja. Spodnie pakujemy luzem lub w woreczki foliowe.</p>
+  </div>
+  <div class="content-block">
+    <h2>Dla kogo</h2>
+    <p><strong>Marki odzieżowe.</strong> Spodnie z tej samej dresówki co bluza tworzą komplet, który sprzedaje się jako zestaw. Zobacz, jak pracujemy jako <a href="/marki-odziezowe">producent odzieży dla marek</a>.</p>
+    <p><strong>Merch.</strong> Dres z małym logo na nogawce to merch, który się nosi na co dzień, nie tylko na koncercie. Więcej: <a href="/produkcja-merchu">produkcja merchu</a>.</p>
+    <p><strong>Firmy i kluby.</strong> Spodnie dresowe uzupełniają odzież zespołu i klubu. Zobacz <a href="/oferta/dla-firm">odzież firmowa z logo</a> i <a href="/oferta/dla-klubow-sportowych">odzież dla klubów sportowych</a>.</p>
+  </div>
+  <div class="content-block">
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+  <details><summary>Jaki krój mają spodnie?</summary><p>Relaxed: luźne nogawki ze ściągaczem na dole. Długość i biodra możesz zmienić co 1 cm w konfiguratorze.</p></details>
+  <details><summary>Czy zrobicie spodnie do kompletu z bluzą?</summary><p>Tak. Wybierz ten sam materiał i kolor co w bluzie. Spodnie i bluza to dwa osobne wzory, więc każdy wymaga co najmniej 30 sztuk.</p></details>
+  <details><summary>Gdzie można dać logo?</summary><p>Na nogawce, z przodu lub z tyłu, między kieszenią a ściągaczem, w polu do 12 x 12 cm. Nadruk lub haft.</p></details>
+  <details><summary>Ile kosztują spodnie dresowe?</summary><p>Cenę za sztukę widzisz od razu w <a href="/zamow">konfiguratorze</a>. Produkcja trwa ok. 21 dni roboczych od płatności i akceptacji wizualizacji.</p></details>
+</div>
   </div>
 </main>
+
+<section class="zobacz-tez">
+  <h2>Zobacz też</h2>
+  <ul>
+    <li><a href="/produkty/bluza-z-kapturem">Bluza z kapturem na zamówienie</a></li>
+    <li><a href="/produkty/crewneck">Crewneck na zamówienie</a></li>
+    <li><a href="/oferta/dla-firm">Odzież firmowa z logo</a></li>
+    <li><a href="/oferta/dla-klubow-sportowych">Odzież dla klubów sportowych</a></li>
+  </ul>
+</section>
 
 <section class="seg-form-wrap" id="kontakt">
   <div class="seg-form-label">Zapytaj o wycenę</div>
@@ -237,17 +505,17 @@
         <div class="field"><label for="telefon">Telefon</label><input type="tel" id="telefon" name="telefon" placeholder="+48 600 000 000"></div>
       </div>
       <div class="field"><label for="ilosc">Szacowana ilość sztuk</label>
-        <select id="ilosc" name="ilosc"><option value="">Wybierz przedział</option><option>30–100 sztuk</option><option>100–300 sztuk</option><option>300–1000 sztuk</option><option>Powyżej 1000 sztuk</option></select>
+        <select id="ilosc" name="ilosc"><option value="">Wybierz przedział</option><option>30-100 sztuk</option><option>100-300 sztuk</option><option>300-1000 sztuk</option><option>Powyżej 1000 sztuk</option></select>
       </div>
       <div class="field"><label for="wiadomosc">Opowiedz nam o projekcie</label>
-        <textarea id="wiadomosc" name="wiadomosc" placeholder="Czego potrzebujesz? Krój, materiał, znakowanie, termin, ilość..." required></textarea>
+        <textarea id="wiadomosc" name="wiadomosc" placeholder="Czego potrzebujesz? Model, krój, materiał, znakowanie, termin, ilość..." required></textarea>
       </div>
       <div class="checkbox-row">
         <input type="checkbox" id="rodo" name="rodo" required>
         <label for="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych przez Uniforno w celu odpowiedzi na zapytanie, zgodnie z <a href="/polityka-prywatnosci">Polityką Prywatności</a>.</label>
       </div>
-      <input type="hidden" name="produkt" value="Dresy">
-      <input type="hidden" name="_subject" value="Zapytanie o produkt: Dresy">
+      <input type="hidden" name="produkt" value="Spodnie dresowe">
+      <input type="hidden" name="_subject" value="Zapytanie o produkt: Spodnie dresowe">
       <input type="hidden" name="_next" value="https://uniforno.pl/dziekujemy">
       <button type="submit" class="form-submit" id="form-submit-btn">Wyślij zapytanie →</button>
     </form>
@@ -257,20 +525,73 @@
     </div>
 </section>
 
-<section class="make-panel">
-  <div class="make-panel-inner">
-    <h2 class="make-panel-title">Nie znalazłeś swojego kroju lub produktu?</h2>
-    <p class="make-panel-text">Wykonamy go od podstaw — od projektu, przez krój, po gotową sztukę. Powiedz nam, co chcesz stworzyć.</p>
-    <a class="btn-dark" href="/kontakt">Zapytaj o wycenę</a>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-logo">Uniforn<span>o</span></div>
-  <div class="footer-copy">&copy; 2026 Uniforno. Polska produkcja, polska jakość.</div>
-  <div class="footer-links">
-    <a href="/polityka-prywatnosci">Polityka prywatności</a>
-    <a href="mailto:kontakt@uniforno.pl">kontakt@uniforno.pl</a>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-lg">Uniforn<span>o</span></div>
+        <div class="footer-contact">
+          <a href="tel:+48780159705">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +48 780 159 705
+          </a>
+          <a href="mailto:kontakt@uniforno.pl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            kontakt@uniforno.pl
+          </a>
+          <div class="footer-address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ul. Jesionowa 3, 55-011 Siechnice
+          </div>
+        </div>
+      </div>
+      <a class="footer-cta" href="/kontakt">Zapytaj o wycenę</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Firma</div>
+        <a href="/o-nas">O nas</a>
+        <a href="/oferta">Oferta</a>
+        <a href="/produkty">Produkty</a>
+        <a href="/realizacje">Realizacje</a>
+        <a href="/proces">Proces</a>
+        <a href="/blog">Blog</a>
+        <a href="/kontakt">Kontakt</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Dla kogo szyjemy</div>
+        <a href="/marki-odziezowe">Dla marek odzieżowych</a>
+        <a href="/produkcja-merchu">Merch dla artystów i twórców</a>
+        <a href="/oferta/dla-firm">Dla całego zespołu</a>
+        <a href="/oferta/dla-gastronomii">Dla gastronomii i hoteli</a>
+        <a href="/oferta/dla-klubow-sportowych">Dla klubów sportowych</a>
+        <a href="/oferta/dla-eventow">Dla eventów i konferencji</a>
+        <a href="/oferta/dla-szkol">Dla szkół i uczelni</a>
+        <a href="/oferta/dla-agencji">Dla agencji</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Co szyjemy</div>
+        <a href="/produkty/koszulka">T-shirt</a>
+        <a href="/produkty/longsleeve">Longsleeve</a>
+        <a href="/produkty/bluza-z-kapturem">Bluza z kapturem</a>
+        <a href="/produkty/crewneck">Crewneck</a>
+        <a href="/produkty/bluza-rozpinana">Bluza rozpinana</a>
+        <a href="/produkty/dresy">Spodnie dresowe</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Odzież z logo</div>
+        <a href="/bluzy-firmowe">Bluzy z logo</a>
+        <a href="/koszulki-firmowe-z-logo">Koszulki z logo firmy</a>
+        <a href="/koszulki-polo-dla-firm">Koszulki polo dla firm</a>
+        <a href="/koszulki-z-haftem-logo">Koszulki z haftem logo</a>
+        <a href="/odziez-firmowa-wroclaw">Odzież firmowa Wrocław</a>
+        <a href="/projektowanie-logo-dla-firmy">Projektowanie logo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Uniforno. Wszystkie prawa zastrzeżone.</div>
+      <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    </div>
   </div>
 </footer>
 
@@ -376,6 +697,21 @@ try{if(n)sessionStorage.setItem(K,JSON.stringify(c));else c=JSON.parse(sessionSt
 if(!Object.keys(c).length)return;
 document.querySelectorAll('a[href^="/zamow"]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.origin);if(!/^\/zamow(\/|$)/.test(u.pathname))return;
 Object.keys(c).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,c[k])});a.setAttribute('href',u.pathname+u.search+u.hash)})})();
+</script>
+<script id="uklad-js">
+  (function() {
+    var toggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('mobile-menu');
+    var overlay = document.getElementById('menu-overlay');
+    var closeBtn = document.getElementById('nav-close');
+    if (!toggle || !menu || !overlay) return;
+    var open = function() { menu.classList.add('open'); overlay.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+    var close = function() { menu.classList.remove('open'); overlay.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    toggle.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', close); });
+  })();
 </script>
 </body>
 </html>

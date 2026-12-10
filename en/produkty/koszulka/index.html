@@ -32,13 +32,24 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custom T-shirts — made to your design | Uniforno</title>
-<meta name="description" content="A classic t-shirt made from scratch — for your own brand, collection or corporate wear. We tailor the cut, fabric and finish to your design.">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://uniforno.pl/en/koszulki-firmowe-z-logo">
+<title>Custom t-shirts made to order in Poland | Uniforno</title>
+<meta name="description" content="Custom t-shirt sewn from scratch in 190 or 240 g cotton: oversize men, oversize women or regular. Print up to A3 or embroidery. From 30 pcs, price online.">
+<link rel="canonical" href="https://uniforno.pl/en/produkty/koszulka">
 <link rel="alternate" hreflang="pl" href="https://uniforno.pl/produkty/koszulka">
 <link rel="alternate" hreflang="en" href="https://uniforno.pl/en/produkty/koszulka">
 <link rel="alternate" hreflang="x-default" href="https://uniforno.pl/produkty/koszulka">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uniforno">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:title" content="Custom t-shirts made to order in Poland">
+<meta property="og:description" content="Custom t-shirt sewn from scratch in 190 or 240 g cotton: oversize men, oversize women or regular. Print up to A3 or embroidery. From 30 pcs, price online.">
+<meta property="og:url" content="https://uniforno.pl/en/produkty/koszulka">
+<meta property="og:image" content="https://uniforno.pl/images/og/uniforno-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A stack of folded sweatshirts in ecru, beige, brown and olive on a wooden bench">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/cormorant-garamond-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -130,13 +141,7 @@
   .make-panel-inner { background: var(--warm); border: 0.5px solid var(--border); padding: 52px 40px; text-align: center; }
   .make-panel-title { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 500; color: var(--ink); margin-bottom: 14px; line-height: 1.15; }
   .make-panel-text { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
-  footer { padding: 32px 48px; border-top: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
-  .footer-logo { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: 0.06em; }
-  .footer-logo span { color: var(--accent); }
   .footer-copy { font-size: 12px; font-weight: 300; color: var(--muted); }
-  .footer-links { display: flex; gap: 20px; }
-  .footer-links a { font-size: 12px; font-weight: 300; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--ink); }
   @media (max-width: 900px) {
     nav { padding: 16px 24px; }
     .prod-hero { grid-template-columns: 1fr; gap: 28px; padding: 110px 24px 40px; }
@@ -145,7 +150,6 @@
     .make-panel-inner { padding: 40px 24px; }
     .seg-form-wrap { padding: 16px 24px 40px; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 16px; padding: 24px; text-align: center; }
   }
   /* language switcher */
   .lang-switch { display: inline-flex; align-items: center; gap: 7px; margin-left: 22px; font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; }
@@ -180,57 +184,319 @@
   @media (max-width:360px){ .logo{font-size:19px} .lang-switch{gap:4px} .nav-order{padding:8px 9px} }
   @media (max-width:340px){ .logo{font-size:17px} .nav-order{font-size:11px;padding:7px 8px} }
 </style>
+<style id="uklad-css">
+  /* Wspólne menu, menu mobilne, stopka, okruszki i bloki treści (scripts/menu-stopka.py) */
+  .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav-links > li { position: relative; }
+  .nav-links a { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .has-dropdown > a { display: inline-flex; align-items: center; gap: 4px; }
+  .chev { width: 12px; height: 12px; transition: transform 0.25s; }
+  .has-dropdown:hover .chev, .has-dropdown:focus-within .chev { transform: rotate(180deg); }
+  .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 18px; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { opacity: 1; visibility: visible; }
+  .dropdown-inner { background: var(--paper); border: 0.5px solid var(--border); box-shadow: 0 20px 44px rgba(26,25,22,0.10); min-width: 250px; padding: 8px 0; }
+  .dropdown-inner a { display: block; padding: 11px 22px; font-size: 13px; color: var(--muted); white-space: nowrap; transition: color 0.2s, background 0.2s; }
+  .dropdown-inner a:hover { color: var(--ink); background: var(--warm); }
+  .dropdown-inner a.dd-all { border-top: 0.5px solid var(--border); margin-top: 6px; padding-top: 13px; color: var(--ink); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--ink); padding: 4px; line-height: 0; }
+  .nav-toggle svg { width: 26px; height: 26px; }
+  .menu-overlay { position: fixed; inset: 0; background: rgba(26,25,22,0.4); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .mobile-menu { position: fixed; top: 0; right: 0; bottom: 0; width: min(82vw, 340px); background: var(--paper); border-left: 0.5px solid var(--border); z-index: 200; transform: translateX(100%); visibility: hidden; transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s linear 0.32s; padding: 88px 32px 40px; display: flex; flex-direction: column; overflow-y: auto; }
+  .mobile-menu.open { transform: translateX(0); visibility: visible; box-shadow: -24px 0 60px rgba(26,25,22,0.10); transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s; }
+  .mobile-menu > a { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 15px 0; border-bottom: 0.5px solid var(--border); transition: color 0.2s; }
+  .mobile-menu > a:hover { color: var(--accent); }
+  .mobile-sub { display: flex; flex-direction: column; padding: 6px 0 10px; border-bottom: 0.5px solid var(--border); }
+  .mobile-sub a { font-family: var(--font-body); font-size: 14px; font-weight: 300; color: var(--muted); text-decoration: none; padding: 9px 0 9px 16px; transition: color 0.2s; }
+  .mobile-sub a:hover { color: var(--accent); }
+  .mobile-menu .mobile-cta { margin-top: 24px; background: var(--ink); color: var(--paper); font-family: var(--font-body); text-align: center; border: none; border-bottom: none; padding: 16px; font-size: 13px; letter-spacing: 0.06em; font-weight: 500; transition: background 0.2s, color 0.2s; }
+  .mobile-menu .mobile-cta:hover { background: var(--accent); color: var(--ink); }
+  .nav-close { position: absolute; top: 22px; right: 24px; background: none; border: none; cursor: pointer; color: var(--ink); line-height: 0; }
+  .nav-close svg { width: 24px; height: 24px; }
+  .site-footer { display: block; text-align: left; background: var(--ink); color: var(--paper); padding: 72px 48px 32px; border-top: 0.5px solid var(--border); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-logo-lg { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 22px; }
+  .footer-logo-lg span { color: var(--accent); }
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .footer-contact a, .footer-contact .footer-address { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--paper); }
+  .footer-contact svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+  .footer-cta { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; background: var(--accent); color: var(--ink); padding: 14px 28px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+  .footer-cta:hover { background: var(--paper); }
+  .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding: 48px 0; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .footer-col-title { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .footer-col a { font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; gap: 16px; flex-wrap: wrap; }
+  .footer-bottom .footer-copy, .footer-bottom a { font-size: 12px; font-weight: 300; color: rgba(245,242,235,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom a:hover { color: var(--paper); }
+  .okruszki { font-family: var(--font-body); font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.5; margin: 0 0 16px; }
+  .okruszki ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; }
+  .okruszki li { display: inline-flex; align-items: center; gap: 8px; color: #5f5b55; }
+  .okruszki li + li::before { content: '/'; color: var(--accent); }
+  .okruszki a { color: var(--ink); text-decoration: none; border-bottom: 0.5px solid rgba(26,25,22,0.25); transition: color 0.2s, border-color 0.2s; }
+  .okruszki a:hover { color: var(--accent); border-color: var(--accent); }
+  .zobacz-tez { max-width: 860px; margin: 0 auto; padding: 8px 48px 56px; }
+  .zobacz-tez h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
+  .zobacz-tez ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .zobacz-tez li a { font-size: 15px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; border-bottom: 0.5px solid var(--border); padding-bottom: 10px; width: 100%; transition: color 0.2s; }
+  .zobacz-tez li a::before { content: '\2192'; color: var(--accent); font-size: 14px; flex-shrink: 0; }
+  .zobacz-tez li a:hover { color: var(--accent); }
+  picture.img-wrap { display: contents; }
+  /* Bloki treści stron produktów, ofert i stron pod frazy */
+  .tabela { width: 100%; border-collapse: collapse; margin: 20px 0 10px; font-size: 14px; line-height: 1.5; }
+  .tabela th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); padding: 12px 14px; background: var(--warm); border-bottom: 1px solid var(--accent); }
+  .tabela td { padding: 12px 14px; border-bottom: 0.5px solid var(--border); color: var(--ink); font-weight: 300; vertical-align: top; }
+  .tabela td:first-child { font-weight: 500; }
+  .lista { list-style: none; margin: 16px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .lista li { position: relative; padding-left: 24px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--ink); }
+  .lista li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+  .lista li strong { font-weight: 500; }
+  .kroki { list-style: none; counter-reset: krok; margin: 20px 0 14px; padding: 0; display: grid; gap: 12px; }
+  .kroki li { counter-increment: krok; position: relative; padding: 18px 20px 18px 66px; border: 0.5px solid var(--border); background: #fbf9f4; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--ink); }
+  .kroki li::before { content: counter(krok, decimal-leading-zero); position: absolute; left: 20px; top: 15px; font-family: var(--font-display); font-size: 24px; color: var(--accent); }
+  .kroki li strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .faq { margin-top: 22px; }
+  .faq details { border: 0.5px solid var(--border); background: var(--paper); }
+  .faq details + details { border-top: none; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; width: 9px; height: 9px; flex-shrink: 0; margin-top: -5px; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); transition: transform 0.25s; }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: 5px; }
+  .faq details p { padding: 0 24px 22px; margin: 0; font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--ink); }
+  .figura { margin: 26px 0 10px; }
+  .figura img { display: block; width: 100%; height: auto; border: 0.5px solid var(--border); background: #f1ece1; }
+  .figura figcaption { font-size: 13px; font-weight: 300; line-height: 1.55; color: #5f5b55; margin-top: 10px; }
+  .figura-waska { max-width: 300px; }
+  .figury { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 10px; }
+  .figury .figura { margin: 0; }
+  .content-block p a, .prose p a, .lista a, .kroki a, .faq a, .tabela a, .zobacz-tez p a, .figura figcaption a, .prod-hero-desc a, .brand-hero-desc a, .sub-intro a, .hero-desc a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .content-block p a:hover, .prose p a:hover, .lista a:hover, .kroki a:hover, .faq a:hover, .prod-hero-desc a:hover, .brand-hero-desc a:hover, .sub-intro a:hover, .hero-desc a:hover { color: var(--accent); }
+  .prod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 22px 0 10px; }
+  .prod-card { display: flex; flex-direction: column; text-decoration: none; border: 0.5px solid var(--border); background: var(--paper); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(26,25,22,0.10); border-color: var(--accent); }
+  .prod-card-img { aspect-ratio: 1 / 1; background: #f1ece1; overflow: hidden; }
+  .prod-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .prod-card:hover .prod-card-img img { transform: scale(1.04); }
+  .prod-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .prod-card-name { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink); line-height: 1.15; }
+  .prod-card-desc { font-size: 13.5px; font-weight: 300; line-height: 1.6; color: #5f5b55; }
+  .przyciski { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+  .przyciski-srodek { justify-content: center; margin-top: 28px; }
+  .o-uniforno { background: var(--warm); padding: 32px 34px !important; border-bottom: none !important; }
+  .o-uniforno h2 { margin-bottom: 12px; }
+  .o-uniforno p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .wpis-daty { font-size: 13px !important; color: #5f5b55 !important; margin-top: 14px; margin-bottom: 0 !important; }
+  @media (max-width: 540px) { .o-uniforno { padding: 26px 22px !important; } }
+  @media (max-width: 900px) { .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (max-width: 540px) {
+    .tabela { font-size: 13px; } .tabela th, .tabela td { padding: 10px 8px; }
+    .faq summary { font-size: 19px; padding: 18px 18px; } .faq details p { padding: 0 18px 20px; }
+    .kroki li { padding: 16px 16px 16px 56px; } .kroki li::before { left: 16px; }
+    .figury { grid-template-columns: minmax(0, 1fr); }
+    .prod-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 980px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .site-footer { padding: 56px 24px 28px; }
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+  }
+  @media (max-width: 900px) { .zobacz-tez { padding: 4px 24px 44px; } }
+  @media (max-width: 620px) {
+    .footer-cols { gap: 30px 20px; padding: 36px 0; }
+    .footer-col a { font-size: 13.5px; }
+    .footer-top { flex-direction: column; gap: 28px; padding-bottom: 36px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  @media (max-width: 340px) { .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json" id="okruszki-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Uniforno",
+      "item": "https://uniforno.pl/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Products",
+      "item": "https://uniforno.pl/en/produkty"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "T-shirt",
+      "item": "https://uniforno.pl/en/produkty/koszulka"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <nav>
   <a class="logo" href="/en">Uniforn<span>o</span></a>
+  <ul class="nav-links">
+    <li><a href="/en/o-nas">About</a></li>
+    <li class="has-dropdown">
+      <a href="/en/oferta">Industries <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        <a href="/en/marki-odziezowe">For clothing brands</a>
+        <a href="/en/produkcja-merchu">Merch for artists &amp; creators</a>
+        <a href="/en/oferta/dla-firm">For your whole team</a>
+        <a href="/en/oferta/dla-gastronomii">For hospitality &amp; hotels</a>
+        <a href="/en/oferta/dla-klubow-sportowych">For sports clubs</a>
+        <a href="/en/oferta/dla-eventow">For events &amp; conferences</a>
+        <a href="/en/oferta/dla-szkol">For schools &amp; universities</a>
+        <a href="/en/oferta/dla-agencji">For agencies</a>
+      </div></div>
+    </li>
+    <li class="has-dropdown">
+      <a href="/en/produkty">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="dropdown"><div class="dropdown-inner">
+        <a href="/en/produkty/koszulka">T-shirt</a>
+        <a href="/en/produkty/longsleeve">Long sleeve</a>
+        <a href="/en/produkty/bluza-z-kapturem">Hoodie</a>
+        <a href="/en/produkty/crewneck">Crewneck</a>
+        <a href="/en/produkty/bluza-rozpinana">Zip hoodie</a>
+        <a href="/en/produkty/dresy">Sweatpants</a>
+        <a class="dd-all" href="/en/produkty">All products</a>
+      </div></div>
+    </li>
+    <li><a href="/en/realizacje">Portfolio</a></li>
+    <li><a href="/en/proces">Process</a></li>
+    <li><a href="/en/blog">Blog</a></li>
+    <li><a href="/en/kontakt">Contact</a></li>
+  </ul>
   <div class="lang-switch"><a href="/produkty/koszulka">PL</a><span class="lang-sep">/</span><span class="lang-cur">EN</span></div>
-  <div class="nav-actions"><a class="nav-cta" href="#kontakt">Get a quote</a><a class="nav-order" href="/zamow/en">Order online</a></div>
+  <div class="nav-actions"><a class="nav-cta" href="/en/kontakt">Get a quote</a><a class="nav-order" href="/zamow/en">Order online</a></div>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
 </nav>
+<div class="menu-overlay" id="menu-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="nav-close" id="nav-close" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="/en/o-nas">About</a>
+  <a href="/en/oferta">Industries</a>
+  <div class="mobile-sub">
+    <a href="/en/marki-odziezowe">For clothing brands</a>
+    <a href="/en/produkcja-merchu">Merch for artists &amp; creators</a>
+    <a href="/en/oferta/dla-firm">For your whole team</a>
+    <a href="/en/oferta/dla-gastronomii">For hospitality &amp; hotels</a>
+    <a href="/en/oferta/dla-klubow-sportowych">For sports clubs</a>
+    <a href="/en/oferta/dla-eventow">For events &amp; conferences</a>
+    <a href="/en/oferta/dla-szkol">For schools &amp; universities</a>
+    <a href="/en/oferta/dla-agencji">For agencies</a>
+  </div>
+  <a href="/en/produkty">Products</a>
+  <div class="mobile-sub">
+    <a href="/en/produkty/koszulka">T-shirt</a>
+    <a href="/en/produkty/longsleeve">Long sleeve</a>
+    <a href="/en/produkty/bluza-z-kapturem">Hoodie</a>
+    <a href="/en/produkty/crewneck">Crewneck</a>
+    <a href="/en/produkty/bluza-rozpinana">Zip hoodie</a>
+    <a href="/en/produkty/dresy">Sweatpants</a>
+    <a href="/en/produkty">All products</a>
+  </div>
+  <a href="/en/realizacje">Portfolio</a>
+  <a href="/en/proces">Process</a>
+  <a href="/en/blog">Blog</a>
+  <a href="/en/kontakt">Contact</a>
+  <a class="mobile-cta" href="/en/kontakt">Get a quote</a>
+</div>
 
 <header class="prod-hero">
-  <div class="prod-hero-media"><img src="/images/koszulka.png" alt="Premium t-shirt — Uniforno, made in Poland" width="1000" height="1000"></div>
+  <div class="prod-hero-media"><picture class="img-wrap"><source type="image/webp" srcset="/images/koszulka-600.webp 600w, /images/koszulka.webp 1000w" sizes="(max-width: 900px) 100vw, 532px"><img src="/images/koszulka.png" alt="Black oversize short-sleeve t-shirt, front view" width="1000" height="1000" fetchpriority="high"></picture></div>
   <div class="prod-hero-text">
-    <div class="eyebrow">Product · Made in Poland · Made to your design</div>
-    <h1>T-shirt</h1>
-    <p class="prod-hero-desc">A classic t-shirt made from scratch — for your own brand, collection or corporate wear. We tailor the cut, fabric and finish to your design.</p>
+    <div class="okruszki" role="navigation" aria-label="Breadcrumbs"><ol><li><a href="/en">Uniforno</a></li><li><a href="/en/produkty">Products</a></li><li aria-current="page">T-shirt</li></ol></div>
+    <div class="eyebrow">Product · Made in Poland · From 30 pcs</div>
+    <h1>Custom t-shirt, made to order</h1>
+    <p class="prod-hero-desc">We make custom t-shirts to order from scratch in Poland, in 190 or 240 g cotton and in an oversize men, oversize women or regular fit. It is the tee for clothing brands, merch and companies, with your print or embroidery, from 30 pieces per design. You see the price per piece straight away in the <a href="/zamow/en">configurator</a>.</p>
     <div class="prod-hero-actions">
-      <a class="btn-dark" href="/zamow/en?produkt=tshirt">Configure and order</a>
-      <a class="btn-outline" href="#kontakt">Get a quote</a>
-      <a class="prod-hero-link" href="/en/produkty">All products</a>
+      <a class="btn-dark" href="/zamow/en?produkt=tshirt">Configure your t-shirt</a>
+      <a class="btn-outline" href="/en/kontakt">Get a quote</a>
     </div>
   </div>
 </header>
 
 <main class="content">
   <div class="content-block">
-    <h2>Variants</h2>
-    <div class="variants">
-      <div class="variant-card"><div class="variant-name">Oversize</div><div class="variant-desc">Relaxed, looser fit.</div></div>
-      <div class="variant-card"><div class="variant-name">Regular</div><div class="variant-desc">Classic, fitted cut.</div></div>
-    </div>
+    <h2>Fabrics</h2>
+    <p>For the t-shirt you choose one of three jerseys. All are 100% cotton; they differ in weight and finish.</p>
+    <table class="tabela">
+  <thead><tr><th scope="col">Fabric</th><th scope="col">Weight</th><th scope="col">Composition</th><th scope="col">When to choose it</th></tr></thead>
+  <tbody>
+    <tr><td>Jersey 190 g, lighter</td><td>190 g</td><td>100% cotton</td><td>Smooth single jersey for everyday wear and warmer days</td></tr>
+    <tr><td>Jersey 240 g, heavyweight</td><td>240 g</td><td>100% cotton</td><td>Dense, substantial jersey, recommended for the oversize fit</td></tr>
+    <tr><td>Premium 240 g, single jersey</td><td>240 g</td><td>100% cotton</td><td>Enzyme finish, soft and smooth to the touch</td></tr>
+  </tbody>
+</table>
+    <p>A wide oversize t-shirt looks best in the heavier 240 g jersey. The lighter 190 g works well in the regular fit and for tees worn at work in summer.</p>
+    <div class="figury"><figure class="figura"><picture class="img-wrap"><source type="image/webp" srcset="/images/panel-marki.webp 760w" sizes="(max-width: 540px) 100vw, 380px"><img src="/images/panel-marki.png" alt="Hands laying out beige knit fabric next to a rail of sweatshirts, fabric rolls and swatch books" width="760" height="950" loading="lazy" decoding="async"></picture></figure><figure class="figura"><picture class="img-wrap"><source type="image/webp" srcset="/images/panel-instytucje.webp 760w" sizes="(max-width: 540px) 100vw, 380px"><img src="/images/panel-instytucje.png" alt="A group of young people in sweatshirts and sweatpants walking down a city street" width="760" height="950" loading="lazy" decoding="async"></picture></figure></div>
   </div>
   <div class="content-block">
-    <h2>Materials &amp; production</h2>
-    <ul class="mat-list">
-      <li><strong>Premium fabrics.</strong> High-weight knit fabrics — we match the exact weight to your product.</li>
-      <li><strong>Made-to-order fabric.</strong> For orders from 100 pieces we produce custom fabric — your own weight and colour.</li>
-      <li><strong>Made in Poland.</strong> Entirely in-house, from scratch, with control over every stage.</li>
-      <li><strong>Branding.</strong> Embroidery and printing (DTG, DTF, screen printing) — matched to your project.</li>
-    </ul>
+    <h2>Fits</h2>
+    <ul class="lista">
+  <li><strong>Oversize men:</strong> loose, relaxed shape, sizes XS-3XL.</li>
+  <li><strong>Oversize women:</strong> loose shape on a separate women's size chart, sizes XS-2XL.</li>
+  <li><strong>Regular:</strong> classic, closer to the body, sizes XS-3XL.</li>
+</ul>
+    <p>If no fit is quite right, you can change the measurements in 1 cm steps, for example the body length, at no extra cost. The change applies to every size of that design.</p>
   </div>
   <div class="content-block">
-    <h2>Get your project quoted</h2>
-    <p>Tell us what you want to create — product type, quantity and branding method. We’ll prepare a free, no-obligation quote within 24 hours, for your own brand, collection or corporate wear.</p>
+    <h2>Sizes</h2>
+    <p>You can mix sizes within one design. How many depends on the quantity: 30-49 tees allow up to 3 sizes, 50-99 up to 5, and from 100 pieces there is no limit. A design means the same model, fit, fabric, color and the same graphics.</p>
+    <p>Measurements for every fit are in the <a href="/zamow/en/tabele-rozmiarow.pdf">size chart (PDF)</a>.</p>
   </div>
-  <div class="content-block see-also">
-    <h2>See also</h2>
-    <ul class="see-also-list">
-      <li><a href="/en/koszulki-firmowe-z-logo">Custom company t-shirts with logo</a></li>
-    </ul>
+  <div class="content-block">
+    <h2>Print and embroidery</h2>
+    <p>The t-shirt price includes one print placement of any size up to A3 (29.7 x 42 cm). Most often that is a large graphic on the back. Each further placement, such as a small chest logo, costs extra.</p>
+    <p>Embroidery on a t-shirt comes in the small size, up to 7 x 7 cm, with up to 6 thread colors. Send artwork as PNG, JPG, SVG or PDF; source files in AI, EPS and PSD work too. Not sure which to pick? See our post <a href="/en/blog/haft-vs-nadruk-co-wybrac">Embroidery or print</a>.</p>
+  </div>
+  <div class="content-block">
+    <h2>Labels and finishing</h2>
+    <p>You have three options: we sew in your own labels at no extra cost (production starts once they arrive), we use the Uniforno label, or we make a label with your logo as part of the order. Every tee has a care and composition label. A hang tag is a paid option. Finished t-shirts are packed loose in a box or in polybags.</p>
+  </div>
+  <div class="content-block">
+    <h2>Who it is for</h2>
+    <p><strong>Clothing brands.</strong> A t-shirt is often the first product in a new collection: one fit, one fabric and your own label. See how we work as a <a href="/en/marki-odziezowe">clothing manufacturer for brands</a>.</p>
+    <p><strong>Merch.</strong> An oversize tee with a big back print is the core of band and creator merch. Here is how <a href="/en/produkcja-merchu">merch production</a> works.</p>
+    <p><strong>Companies.</strong> For teams we suggest the regular or oversize fit with a small chest logo. Details on our page about <a href="/en/koszulki-firmowe-z-logo">company logo t-shirts</a>.</p>
+  </div>
+  <div class="content-block">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+  <details><summary>Oversize men or women?</summary><p>Oversize women has its own size chart and runs XS-2XL; the men's version runs XS-3XL. Each fit is a separate design, so each needs at least 30 pieces. For a smaller group, pick one fit and mix the sizes.</p></details>
+  <details><summary>Jersey 190 g or 240 g?</summary><p>Choose 240 g for oversize and for tees that should feel substantial. 190 g is lighter and more pleasant in the heat. If you want to compare them in hand, order a sample.</p></details>
+  <details><summary>Can I see a sample first?</summary><p>Yes. A t-shirt sample takes about 10 working days, in one size and without your labels.</p></details>
+  <details><summary>How long does production take and how do I pay?</summary><p>About 21 working days from payment and approval of the mock-up. You pay the full amount upfront when you order, together with shipping. You see the price per piece straight away in the <a href="/zamow/en">configurator</a>, in EUR.</p></details>
+</div>
   </div>
 </main>
+
+<section class="zobacz-tez">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="/en/produkty/longsleeve">Custom long sleeve t-shirts</a></li>
+    <li><a href="/en/koszulki-firmowe-z-logo">Company logo t-shirts</a></li>
+    <li><a href="/en/koszulki-z-haftem-logo">Embroidered logo t-shirts</a></li>
+    <li><a href="/en/blog/haft-vs-nadruk-co-wybrac">Embroidery or print</a></li>
+  </ul>
+</section>
 
 <section class="seg-form-wrap" id="kontakt">
   <div class="seg-form-label">Request a quote</div>
@@ -244,10 +510,10 @@
         <div class="field"><label for="telefon">Phone</label><input type="tel" id="telefon" name="telefon" placeholder="+48 600 000 000"></div>
       </div>
       <div class="field"><label for="ilosc">Estimated quantity</label>
-        <select id="ilosc" name="ilosc"><option value="">Select a range</option><option>30–100 pieces</option><option>100–300 pieces</option><option>300–1000 pieces</option><option>Over 1000 pieces</option></select>
+        <select id="ilosc" name="ilosc"><option value="">Select a range</option><option>30-100 pieces</option><option>100-300 pieces</option><option>300-1000 pieces</option><option>Over 1000 pieces</option></select>
       </div>
       <div class="field"><label for="wiadomosc">Tell us about your project</label>
-        <textarea id="wiadomosc" name="wiadomosc" placeholder="What do you need? Cut, fabric, branding, timeline, quantity..." required></textarea>
+        <textarea id="wiadomosc" name="wiadomosc" placeholder="What do you need? Product, fit, fabric, branding, timeline, quantity..." required></textarea>
       </div>
       <div class="checkbox-row">
         <input type="checkbox" id="rodo" name="rodo" required>
@@ -264,20 +530,73 @@
     </div>
 </section>
 
-<section class="make-panel">
-  <div class="make-panel-inner">
-    <h2 class="make-panel-title">Can’t find your cut or product?</h2>
-    <p class="make-panel-text">We’ll make it from scratch — from the design, through the pattern, to the finished piece. Tell us what you want to create.</p>
-    <a class="btn-dark" href="/en/kontakt">Get a quote</a>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-logo">Uniforn<span>o</span></div>
-  <div class="footer-copy">&copy; 2026 Uniforno. Polish production, Polish quality.</div>
-  <div class="footer-links">
-    <a href="/en/polityka-prywatnosci">Privacy Policy</a>
-    <a href="mailto:kontakt@uniforno.pl">kontakt@uniforno.pl</a>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-lg">Uniforn<span>o</span></div>
+        <div class="footer-contact">
+          <a href="tel:+48780159705">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +48 780 159 705
+          </a>
+          <a href="mailto:kontakt@uniforno.pl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            kontakt@uniforno.pl
+          </a>
+          <div class="footer-address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ul. Jesionowa 3, 55-011 Siechnice
+          </div>
+        </div>
+      </div>
+      <a class="footer-cta" href="/en/kontakt">Get a quote</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="/en/o-nas">About</a>
+        <a href="/en/oferta">Industries</a>
+        <a href="/en/produkty">Products</a>
+        <a href="/en/realizacje">Portfolio</a>
+        <a href="/en/proces">Process</a>
+        <a href="/en/blog">Blog</a>
+        <a href="/en/kontakt">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Who we make for</div>
+        <a href="/en/marki-odziezowe">For clothing brands</a>
+        <a href="/en/produkcja-merchu">Merch for artists &amp; creators</a>
+        <a href="/en/oferta/dla-firm">For your whole team</a>
+        <a href="/en/oferta/dla-gastronomii">For hospitality &amp; hotels</a>
+        <a href="/en/oferta/dla-klubow-sportowych">For sports clubs</a>
+        <a href="/en/oferta/dla-eventow">For events &amp; conferences</a>
+        <a href="/en/oferta/dla-szkol">For schools &amp; universities</a>
+        <a href="/en/oferta/dla-agencji">For agencies</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">What we make</div>
+        <a href="/en/produkty/koszulka">T-shirt</a>
+        <a href="/en/produkty/longsleeve">Long sleeve</a>
+        <a href="/en/produkty/bluza-z-kapturem">Hoodie</a>
+        <a href="/en/produkty/crewneck">Crewneck</a>
+        <a href="/en/produkty/bluza-rozpinana">Zip hoodie</a>
+        <a href="/en/produkty/dresy">Sweatpants</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Clothing with your logo</div>
+        <a href="/en/bluzy-firmowe">Logo sweatshirts</a>
+        <a href="/en/koszulki-firmowe-z-logo">Company logo t-shirts</a>
+        <a href="/en/koszulki-polo-dla-firm">Company polo shirts</a>
+        <a href="/en/koszulki-z-haftem-logo">Embroidered logo t-shirts</a>
+        <a href="/en/odziez-firmowa-wroclaw">Company clothing in Wrocław</a>
+        <a href="/en/projektowanie-logo-dla-firmy">Logo design</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Uniforno. All rights reserved.</div>
+      <a href="/en/polityka-prywatnosci">Privacy Policy</a>
+    </div>
   </div>
 </footer>
 
@@ -383,6 +702,21 @@ try{if(n)sessionStorage.setItem(K,JSON.stringify(c));else c=JSON.parse(sessionSt
 if(!Object.keys(c).length)return;
 document.querySelectorAll('a[href^="/zamow"]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.origin);if(!/^\/zamow(\/|$)/.test(u.pathname))return;
 Object.keys(c).forEach(function(k){if(!u.searchParams.has(k))u.searchParams.set(k,c[k])});a.setAttribute('href',u.pathname+u.search+u.hash)})})();
+</script>
+<script id="uklad-js">
+  (function() {
+    var toggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('mobile-menu');
+    var overlay = document.getElementById('menu-overlay');
+    var closeBtn = document.getElementById('nav-close');
+    if (!toggle || !menu || !overlay) return;
+    var open = function() { menu.classList.add('open'); overlay.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+    var close = function() { menu.classList.remove('open'); overlay.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+    toggle.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', close);
+    menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', close); });
+  })();
 </script>
 </body>
 </html>

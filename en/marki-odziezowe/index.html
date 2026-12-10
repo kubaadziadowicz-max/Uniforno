@@ -32,12 +32,24 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clothing manufacturing for brands — made in Poland from scratch | Uniforno</title>
-<meta name="description" content="Private label clothing manufacturing — from a single design to a full collection. Cut, fabric and finish built from scratch in Poland. Made-to-order fabric, labels, samples.">
+<title>Clothing manufacturer for brands from 30 pcs | Uniforno</title>
+<meta name="description" content="Clothing manufacturer for brands: we sew sweatshirts, t-shirts and sweatpants from 30 pieces per design, with your labels. Sample first, made in Poland.">
 <link rel="canonical" href="https://uniforno.pl/en/marki-odziezowe">
 <link rel="alternate" hreflang="pl" href="https://uniforno.pl/marki-odziezowe">
 <link rel="alternate" hreflang="en" href="https://uniforno.pl/en/marki-odziezowe">
 <link rel="alternate" hreflang="x-default" href="https://uniforno.pl/marki-odziezowe">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uniforno">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:title" content="Clothing manufacturer for brands from 30 pcs">
+<meta property="og:description" content="Clothing manufacturer for brands: we sew sweatshirts, t-shirts and sweatpants from 30 pieces per design, with your labels. Sample first, made in Poland.">
+<meta property="og:url" content="https://uniforno.pl/en/marki-odziezowe">
+<meta property="og:image" content="https://uniforno.pl/images/og/uniforno-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A stack of folded sweatshirts in ecru, beige, brown and olive on a wooden bench">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/cormorant-garamond-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -269,6 +281,158 @@
   @media (max-width:360px){ .logo{font-size:19px} .lang-switch{gap:4px} .nav-order{padding:8px 9px} }
   @media (max-width:340px){ .logo{font-size:17px} .nav-order{font-size:11px;padding:7px 8px} }
 </style>
+<style id="uklad-css">
+  /* Wspólne menu, menu mobilne, stopka, okruszki i bloki treści (scripts/menu-stopka.py) */
+  .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav-links > li { position: relative; }
+  .nav-links a { font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .has-dropdown > a { display: inline-flex; align-items: center; gap: 4px; }
+  .chev { width: 12px; height: 12px; transition: transform 0.25s; }
+  .has-dropdown:hover .chev, .has-dropdown:focus-within .chev { transform: rotate(180deg); }
+  .dropdown { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 18px; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { opacity: 1; visibility: visible; }
+  .dropdown-inner { background: var(--paper); border: 0.5px solid var(--border); box-shadow: 0 20px 44px rgba(26,25,22,0.10); min-width: 250px; padding: 8px 0; }
+  .dropdown-inner a { display: block; padding: 11px 22px; font-size: 13px; color: var(--muted); white-space: nowrap; transition: color 0.2s, background 0.2s; }
+  .dropdown-inner a:hover { color: var(--ink); background: var(--warm); }
+  .dropdown-inner a.dd-all { border-top: 0.5px solid var(--border); margin-top: 6px; padding-top: 13px; color: var(--ink); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--ink); padding: 4px; line-height: 0; }
+  .nav-toggle svg { width: 26px; height: 26px; }
+  .menu-overlay { position: fixed; inset: 0; background: rgba(26,25,22,0.4); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .mobile-menu { position: fixed; top: 0; right: 0; bottom: 0; width: min(82vw, 340px); background: var(--paper); border-left: 0.5px solid var(--border); z-index: 200; transform: translateX(100%); visibility: hidden; transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s linear 0.32s; padding: 88px 32px 40px; display: flex; flex-direction: column; overflow-y: auto; }
+  .mobile-menu.open { transform: translateX(0); visibility: visible; box-shadow: -24px 0 60px rgba(26,25,22,0.10); transition: transform 0.32s ease, box-shadow 0.32s ease, visibility 0s; }
+  .mobile-menu > a { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); text-decoration: none; padding: 15px 0; border-bottom: 0.5px solid var(--border); transition: color 0.2s; }
+  .mobile-menu > a:hover { color: var(--accent); }
+  .mobile-sub { display: flex; flex-direction: column; padding: 6px 0 10px; border-bottom: 0.5px solid var(--border); }
+  .mobile-sub a { font-family: var(--font-body); font-size: 14px; font-weight: 300; color: var(--muted); text-decoration: none; padding: 9px 0 9px 16px; transition: color 0.2s; }
+  .mobile-sub a:hover { color: var(--accent); }
+  .mobile-menu .mobile-cta { margin-top: 24px; background: var(--ink); color: var(--paper); font-family: var(--font-body); text-align: center; border: none; border-bottom: none; padding: 16px; font-size: 13px; letter-spacing: 0.06em; font-weight: 500; transition: background 0.2s, color 0.2s; }
+  .mobile-menu .mobile-cta:hover { background: var(--accent); color: var(--ink); }
+  .nav-close { position: absolute; top: 22px; right: 24px; background: none; border: none; cursor: pointer; color: var(--ink); line-height: 0; }
+  .nav-close svg { width: 24px; height: 24px; }
+  .site-footer { display: block; text-align: left; background: var(--ink); color: var(--paper); padding: 72px 48px 32px; border-top: 0.5px solid var(--border); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-logo-lg { font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 22px; }
+  .footer-logo-lg span { color: var(--accent); }
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .footer-contact a, .footer-contact .footer-address { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--paper); }
+  .footer-contact svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+  .footer-cta { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; background: var(--accent); color: var(--ink); padding: 14px 28px; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+  .footer-cta:hover { background: var(--paper); }
+  .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; padding: 48px 0; border-bottom: 0.5px solid rgba(245,242,235,0.14); }
+  .footer-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .footer-col-title { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .footer-col a { font-size: 14px; font-weight: 300; color: rgba(245,242,235,0.7); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; gap: 16px; flex-wrap: wrap; }
+  .footer-bottom .footer-copy, .footer-bottom a { font-size: 12px; font-weight: 300; color: rgba(245,242,235,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom a:hover { color: var(--paper); }
+  .okruszki { font-family: var(--font-body); font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.5; margin: 0 0 16px; }
+  .okruszki ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; }
+  .okruszki li { display: inline-flex; align-items: center; gap: 8px; color: #5f5b55; }
+  .okruszki li + li::before { content: '/'; color: var(--accent); }
+  .okruszki a { color: var(--ink); text-decoration: none; border-bottom: 0.5px solid rgba(26,25,22,0.25); transition: color 0.2s, border-color 0.2s; }
+  .okruszki a:hover { color: var(--accent); border-color: var(--accent); }
+  .zobacz-tez { max-width: 860px; margin: 0 auto; padding: 8px 48px 56px; }
+  .zobacz-tez h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.2; color: var(--ink); margin-bottom: 16px; }
+  .zobacz-tez ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .zobacz-tez li a { font-size: 15px; font-weight: 400; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; border-bottom: 0.5px solid var(--border); padding-bottom: 10px; width: 100%; transition: color 0.2s; }
+  .zobacz-tez li a::before { content: '\2192'; color: var(--accent); font-size: 14px; flex-shrink: 0; }
+  .zobacz-tez li a:hover { color: var(--accent); }
+  picture.img-wrap { display: contents; }
+  /* Bloki treści stron produktów, ofert i stron pod frazy */
+  .tabela { width: 100%; border-collapse: collapse; margin: 20px 0 10px; font-size: 14px; line-height: 1.5; }
+  .tabela th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); padding: 12px 14px; background: var(--warm); border-bottom: 1px solid var(--accent); }
+  .tabela td { padding: 12px 14px; border-bottom: 0.5px solid var(--border); color: var(--ink); font-weight: 300; vertical-align: top; }
+  .tabela td:first-child { font-weight: 500; }
+  .lista { list-style: none; margin: 16px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .lista li { position: relative; padding-left: 24px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--ink); }
+  .lista li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+  .lista li strong { font-weight: 500; }
+  .kroki { list-style: none; counter-reset: krok; margin: 20px 0 14px; padding: 0; display: grid; gap: 12px; }
+  .kroki li { counter-increment: krok; position: relative; padding: 18px 20px 18px 66px; border: 0.5px solid var(--border); background: #fbf9f4; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--ink); }
+  .kroki li::before { content: counter(krok, decimal-leading-zero); position: absolute; left: 20px; top: 15px; font-family: var(--font-display); font-size: 24px; color: var(--accent); }
+  .kroki li strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .faq { margin-top: 22px; }
+  .faq details { border: 0.5px solid var(--border); background: var(--paper); }
+  .faq details + details { border-top: none; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ''; width: 9px; height: 9px; flex-shrink: 0; margin-top: -5px; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); transition: transform 0.25s; }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: 5px; }
+  .faq details p { padding: 0 24px 22px; margin: 0; font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--ink); }
+  .figura { margin: 26px 0 10px; }
+  .figura img { display: block; width: 100%; height: auto; border: 0.5px solid var(--border); background: #f1ece1; }
+  .figura figcaption { font-size: 13px; font-weight: 300; line-height: 1.55; color: #5f5b55; margin-top: 10px; }
+  .figura-waska { max-width: 300px; }
+  .figury { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 10px; }
+  .figury .figura { margin: 0; }
+  .content-block p a, .prose p a, .lista a, .kroki a, .faq a, .tabela a, .zobacz-tez p a, .figura figcaption a, .prod-hero-desc a, .brand-hero-desc a, .sub-intro a, .hero-desc a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .content-block p a:hover, .prose p a:hover, .lista a:hover, .kroki a:hover, .faq a:hover, .prod-hero-desc a:hover, .brand-hero-desc a:hover, .sub-intro a:hover, .hero-desc a:hover { color: var(--accent); }
+  .prod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 22px 0 10px; }
+  .prod-card { display: flex; flex-direction: column; text-decoration: none; border: 0.5px solid var(--border); background: var(--paper); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .prod-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(26,25,22,0.10); border-color: var(--accent); }
+  .prod-card-img { aspect-ratio: 1 / 1; background: #f1ece1; overflow: hidden; }
+  .prod-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .prod-card:hover .prod-card-img img { transform: scale(1.04); }
+  .prod-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .prod-card-name { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink); line-height: 1.15; }
+  .prod-card-desc { font-size: 13.5px; font-weight: 300; line-height: 1.6; color: #5f5b55; }
+  .przyciski { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+  .przyciski-srodek { justify-content: center; margin-top: 28px; }
+  .o-uniforno { background: var(--warm); padding: 32px 34px !important; border-bottom: none !important; }
+  .o-uniforno h2 { margin-bottom: 12px; }
+  .o-uniforno p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .wpis-daty { font-size: 13px !important; color: #5f5b55 !important; margin-top: 14px; margin-bottom: 0 !important; }
+  @media (max-width: 540px) { .o-uniforno { padding: 26px 22px !important; } }
+  @media (max-width: 900px) { .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (max-width: 540px) {
+    .tabela { font-size: 13px; } .tabela th, .tabela td { padding: 10px 8px; }
+    .faq summary { font-size: 19px; padding: 18px 18px; } .faq details p { padding: 0 18px 20px; }
+    .kroki li { padding: 16px 16px 16px 56px; } .kroki li::before { left: 16px; }
+    .figury { grid-template-columns: minmax(0, 1fr); }
+    .prod-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 980px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .site-footer { padding: 56px 24px 28px; }
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+  }
+  @media (max-width: 900px) { .zobacz-tez { padding: 4px 24px 44px; } }
+  @media (max-width: 620px) {
+    .footer-cols { gap: 30px 20px; padding: 36px 0; }
+    .footer-col a { font-size: 13.5px; }
+    .footer-top { flex-direction: column; gap: 28px; padding-bottom: 36px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  @media (max-width: 340px) { .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json" id="okruszki-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Uniforno",
+      "item": "https://uniforno.pl/en"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Clothing brands",
+      "item": "https://uniforno.pl/en/marki-odziezowe"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -279,21 +443,26 @@
     <li class="has-dropdown">
       <a href="/en/oferta">Industries <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
       <div class="dropdown"><div class="dropdown-inner">
+        <a href="/en/marki-odziezowe">For clothing brands</a>
+        <a href="/en/produkcja-merchu">Merch for artists &amp; creators</a>
         <a href="/en/oferta/dla-firm">For your whole team</a>
-        <a href="/en/oferta/dla-gastronomii">For hospitality & hotels</a>
+        <a href="/en/oferta/dla-gastronomii">For hospitality &amp; hotels</a>
         <a href="/en/oferta/dla-klubow-sportowych">For sports clubs</a>
-        <a href="/en/oferta/dla-eventow">For events & conferences</a>
-        <a href="/en/oferta/dla-szkol">For schools & universities</a>
-        <a href="/en/oferta/dla-agencji">For agencies & influencers</a>
+        <a href="/en/oferta/dla-eventow">For events &amp; conferences</a>
+        <a href="/en/oferta/dla-szkol">For schools &amp; universities</a>
+        <a href="/en/oferta/dla-agencji">For agencies</a>
       </div></div>
     </li>
     <li class="has-dropdown">
       <a href="/en/produkty">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
       <div class="dropdown"><div class="dropdown-inner">
-        <a href="/en/produkty#koszulki">T-shirts</a>
-        <a href="/en/produkty#bluzy">Sweatshirts</a>
-        <a href="/en/produkty#spodnie">Bottoms</a>
-        <a href="/en/produkty#torby">Bags</a>
+        <a href="/en/produkty/koszulka">T-shirt</a>
+        <a href="/en/produkty/longsleeve">Long sleeve</a>
+        <a href="/en/produkty/bluza-z-kapturem">Hoodie</a>
+        <a href="/en/produkty/crewneck">Crewneck</a>
+        <a href="/en/produkty/bluza-rozpinana">Zip hoodie</a>
+        <a href="/en/produkty/dresy">Sweatpants</a>
+        <a class="dd-all" href="/en/produkty">All products</a>
       </div></div>
     </li>
     <li><a href="/en/realizacje">Portfolio</a></li>
@@ -315,19 +484,24 @@
   <a href="/en/o-nas">About</a>
   <a href="/en/oferta">Industries</a>
   <div class="mobile-sub">
+    <a href="/en/marki-odziezowe">For clothing brands</a>
+    <a href="/en/produkcja-merchu">Merch for artists &amp; creators</a>
     <a href="/en/oferta/dla-firm">For your whole team</a>
-    <a href="/en/oferta/dla-gastronomii">For hospitality & hotels</a>
+    <a href="/en/oferta/dla-gastronomii">For hospitality &amp; hotels</a>
     <a href="/en/oferta/dla-klubow-sportowych">For sports clubs</a>
-    <a href="/en/oferta/dla-eventow">For events & conferences</a>
-    <a href="/en/oferta/dla-szkol">For schools & universities</a>
-    <a href="/en/oferta/dla-agencji">For agencies & influencers</a>
+    <a href="/en/oferta/dla-eventow">For events &amp; conferences</a>
+    <a href="/en/oferta/dla-szkol">For schools &amp; universities</a>
+    <a href="/en/oferta/dla-agencji">For agencies</a>
   </div>
   <a href="/en/produkty">Products</a>
   <div class="mobile-sub">
-    <a href="/en/produkty#koszulki">T-shirts</a>
-    <a href="/en/produkty#bluzy">Sweatshirts</a>
-    <a href="/en/produkty#spodnie">Bottoms</a>
-    <a href="/en/produkty#torby">Bags</a>
+    <a href="/en/produkty/koszulka">T-shirt</a>
+    <a href="/en/produkty/longsleeve">Long sleeve</a>
+    <a href="/en/produkty/bluza-z-kapturem">Hoodie</a>
+    <a href="/en/produkty/crewneck">Crewneck</a>
+    <a href="/en/produkty/bluza-rozpinana">Zip hoodie</a>
+    <a href="/en/produkty/dresy">Sweatpants</a>
+    <a href="/en/produkty">All products</a>
   </div>
   <a href="/en/realizacje">Portfolio</a>
   <a href="/en/proces">Process</a>
@@ -338,45 +512,124 @@
 
 <div class="page-main">
 <header class="brand-hero">
-  <div class="brand-hero-media"><img src="/images/panel-marki.png" alt="Clothing manufacturing for brands — Uniforno" loading="lazy" width="760" height="950"></div>
+  <div class="brand-hero-media"><picture class="img-wrap"><source type="image/webp" srcset="/images/panel-marki.webp 760w" sizes="(max-width: 900px) 100vw, 546px"><img src="/images/panel-marki.png" alt="Hands laying out beige knit fabric next to a rail of sweatshirts, fabric rolls and swatch books" width="760" height="950" fetchpriority="high"></picture></div>
   <div class="brand-hero-text">
+    <div class="okruszki" role="navigation" aria-label="Breadcrumbs"><ol><li><a href="/en">Uniforno</a></li><li aria-current="page">Clothing brands</li></ol></div>
     <div class="page-eyebrow">Manufacturing for brands</div>
-    <h1>Clothing manufacturing for brands</h1>
-    <p class="brand-hero-desc">We manufacture clothing under your own brand — from a single design to a full collection. We build the cut, fabric and finish from scratch in Poland, precisely to your vision. We don’t brand blanks — we manufacture from the ground up.</p>
+    <h1>Clothing manufacturer for brands</h1>
+    <p class="brand-hero-desc">As a clothing manufacturer for brands, we sew sweatshirts, t-shirts and sweatpants for your collection from scratch in Poland. You order from 30 pieces per design, with your own labels, and you see the price per piece straight away in the <a href="/zamow/en">configurator</a>.</p>
     <div class="brand-hero-actions">
-      <a class="btn-dark" href="#kontakt">Start a project</a>
+      <a class="btn-dark" href="/zamow/en">Configure a product</a>
       <a class="btn-outline" href="/en/kontakt">Get a quote</a>
     </div>
   </div>
 </header>
+
 <section class="prose">
-  <h2>From design to finished product</h2>
-  <p>We work in two ways: we build a cut from scratch to your vision — based on references, a sketch or a physical sample — or we propose our proven cut variants and adapt them to your brand. The finished cut is assigned to you permanently, for future orders.</p>
+  <h2>What we make for brands</h2>
 
-  <h2>Consulting &amp; collection development</h2>
-  <p>We don’t just manufacture clothing — we know fashion. We’ll help you choose cuts, fabrics and details, advise on building a cohesive collection and guide you from idea to finished product. If you’re just starting your brand, we’ll suggest the best solutions and share our experience.</p>
+  <p>Six models can be ordered in the online configurator. Each has its own page with fabrics, fits and branding placements:</p>
 
-  <h2>Premium materials &amp; made-to-order fabric</h2>
-  <p>We select premium knit fabrics for each product. For orders from 100 pieces we produce made-to-order fabric — your own weight and colour (colour matching by recreating it from a sample).</p>
+  <ul class="lista">
+  <li><a href="/en/produkty/koszulka">Custom t-shirts made to order</a>: oversize men, oversize women or regular, jersey 190 or 240 g.</li>
+  <li><a href="/en/produkty/longsleeve">Custom long sleeve t-shirts</a>: a long sleeve tee, oversize or regular.</li>
+  <li><a href="/en/produkty/bluza-z-kapturem">Custom hoodies made to order</a>: 330-440 g sweatshirt fabric, embroidery up to 10 x 10 cm.</li>
+  <li><a href="/en/produkty/crewneck">Custom crewneck sweatshirts</a>: a sweatshirt without a hood and with a clean front.</li>
+  <li><a href="/en/produkty/bluza-rozpinana">Custom zip-up hoodies</a>: full-length zip, chest logo next to the zip.</li>
+  <li><a href="/en/produkty/dresy">Custom sweatpants with your logo</a>: relaxed fit with cuffs, to match a hoodie.</li>
+</ul>
 
-  <h2>Made in Poland from scratch</h2>
-  <p>The whole process — cut, sewing and finishing — takes place in Poland, from scratch, with control over every stage. We produce everything ethically and with care for the environment: we respect the people who make the clothing and limit our impact on nature.</p>
+  <p>Polo shirts, half-zip sweatshirts, track jackets, shorts, bags and models to your own design are made on request. <a href="/en/kontakt">Describe your project</a> and we will prepare a quote.</p>
 
-  <h2>Labels &amp; finishing</h2>
-  <p>Woven/satin labels and custom tags, or we sew in your own. Finishes include enzyme wash for a soft hand-feel.</p>
+  <h2>Fabrics</h2>
 
-  <h2>Branding</h2>
-  <p>We apply logos and graphics with the method matched to the design and material: embroidery — durable and prestigious; DTG print — full colour and fine detail; DTF — vivid colours and flexibility; screen printing — proven for larger runs. We’ll advise which method best renders your design and keeps its quality after many washes.</p>
+  <p>We sew with Polish-made knits. T-shirts are made from cotton jersey, sweatshirts and sweatpants from 330-440 g sweatshirt fabrics:</p>
 
-  <h2>Samples &amp; prototypes</h2>
-  <p>Before the full run, we prepare a prototype or sample for approval — you check the cut, fabric, colour and branding on the finished product. You have full control over the result before production starts. If needed, we make adjustments until everything matches your vision.</p>
+  <table class="tabela">
+  <thead><tr><th scope="col">Fabric</th><th scope="col">Weight</th><th scope="col">Composition</th><th scope="col">Used for</th></tr></thead>
+  <tbody>
+    <tr><td>Jersey, lighter</td><td>190 g</td><td>100% cotton</td><td>T-shirt, long sleeve</td></tr>
+    <tr><td>Jersey, heavyweight</td><td>240 g</td><td>100% cotton</td><td>T-shirt, long sleeve</td></tr>
+    <tr><td>Premium single jersey</td><td>240 g</td><td>100% cotton</td><td>T-shirt, long sleeve</td></tr>
+    <tr><td>Brushed fleece</td><td>330 g</td><td>80% cotton, 20% polyester</td><td>Sweatshirts, sweatpants</td></tr>
+    <tr><td>Heavyweight brushed fleece</td><td>400 g</td><td>100% cotton</td><td>Sweatshirts, sweatpants</td></tr>
+    <tr><td>Heavyweight loopback</td><td>400 g</td><td>90% cotton, 10% polyester</td><td>Sweatshirts, sweatpants</td></tr>
+    <tr><td>Loopback French terry</td><td>440 g</td><td>100% cotton</td><td>Sweatshirts, sweatpants</td></tr>
+  </tbody>
+</table>
+
+  <p>The lighter 190 g jersey suits summer tees, 240 g suits the oversize fit. Among the sweatshirt fabrics, brushed ones have soft fleece inside and are warmer, while loopback is more structured and breathable.</p>
+
+  <h2>How many pieces and sizes</h2>
+
+  <p>The minimum is 30 pieces per design. A design means the same model, fit, fabric, color and the same graphics. You can mix sizes within a design, and how many depends on the quantity:</p>
+
+  <table class="tabela">
+  <thead><tr><th scope="col">Pieces per design</th><th scope="col">Number of sizes</th></tr></thead>
+  <tbody>
+    <tr><td>30-49</td><td>up to 3</td></tr>
+    <tr><td>50-99</td><td>up to 5</td></tr>
+    <tr><td>100+</td><td>no limit</td></tr>
+  </tbody>
+</table>
+
+  <p>Example: 40 hoodies in one color can be split into S, M and L. A second colourway of the same hoodie is a separate design, so it also starts at 30 pieces.</p>
+
+  <h2>Labels and finishing</h2>
+
+  <p>The label is what makes the product yours rather than the manufacturer's. You have three options:</p>
+
+  <ul class="lista">
+  <li><strong>Your own labels.</strong> We sew them in at no extra cost. Production starts once they arrive.</li>
+  <li><strong>The Uniforno label.</strong> If you do not have your own yet.</li>
+  <li><strong>A label with your logo, made by us.</strong> Only with a clothing order; we do not sell labels on their own.</li>
+</ul>
+
+  <p>A care and composition label is standard. A hang tag is a paid option. Finished pieces are packed loose in a box or in polybags. If you need a custom Pantone color, the lead time may be longer.</p>
+
+  <p>Fiber composition labeling of textile products in the EU is governed by <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1007" rel="noopener">Regulation (EU) No 1007/2011</a>.</p>
+
+  <h2>A fit made for your brand</h2>
+
+  <p>T-shirts, long sleeves and sweatshirts come in an oversize or regular fit, and the t-shirt also in an oversize women's fit. Sweatpants have a relaxed fit with cuffs. You can change every measurement in 1 cm steps at no extra cost. The change covers every size in the design, so the whole run keeps the same proportions.</p>
+
+  <figure class="figura"><picture class="img-wrap"><source type="image/avif" srcset="/images/hero-desktop-940.avif 940w, /images/hero-desktop-1253.avif 1253w, /images/hero-desktop-1672.avif 1672w" sizes="(max-width: 900px) 100vw, 760px"><source type="image/webp" srcset="/images/hero-desktop-940.webp 940w, /images/hero-desktop-1253.webp 1253w, /images/hero-desktop-1672.webp 1672w" sizes="(max-width: 900px) 100vw, 760px"><img src="/images/hero-desktop-1253.jpg" alt="A stack of folded sweatshirts in ecru, beige, brown and olive on a wooden bench" width="1253" height="705" loading="lazy" decoding="async"></picture></figure>
+
+  <h2>How we work together</h2>
+
+  <ol class="kroki">
+  <li><strong>Configure online or send an inquiry.</strong> You choose the model, fit, fabric, color, graphics and labels in the <a href="/zamow/en">configurator</a> and see the price immediately. A non-standard project goes through the <a href="/en/kontakt">contact form</a>.</li>
+  <li><strong>Sample.</strong> About 10 working days. We make it in one size, without your labels, so you can check fabric, fit and branding.</li>
+  <li><strong>Approval.</strong> You approve the mock-up and pay the full amount upfront, together with shipping.</li>
+  <li><strong>Production.</strong> About 21 working days from payment and approval of the mock-up. With your own labels we count from the day they arrive.</li>
+</ol>
+
+  <h2>Frequently asked questions</h2>
+
+  <div class="faq">
+  <details><summary>What is the minimum order?</summary><p>30 pieces per design, meaning the same model, fit, fabric, color and graphics. You can mix sizes within that design.</p></details>
+  <details><summary>How many sizes can one design have?</summary><p>Up to 3 sizes for 30-49 pieces, up to 5 for 50-99, and no limit from 100 pieces.</p></details>
+  <details><summary>Will you sew in my labels?</summary><p>Yes, at no extra cost. Production starts when the labels reach us, and the lead time counts from that day. We can also make a label with your logo as part of a clothing order.</p></details>
+  <details><summary>Can I order a sample first?</summary><p>Yes. A sample takes about 10 working days, in one size and without your labels.</p></details>
+  <details><summary>How long does production take?</summary><p>About 21 working days from payment and approval of the mock-up. A custom Pantone color may extend the lead time.</p></details>
+  <details><summary>Do you take orders from outside Poland?</summary><p>Yes. The configurator is available in English with prices in EUR: <a href="/zamow/en">uniforno.pl/zamow/en</a>.</p></details>
+</div>
+</section>
+
+<section class="zobacz-tez">
+  <h2>See also</h2>
+  <ul>
+    <li><a href="/en/produkcja-merchu">Merch production</a></li>
+    <li><a href="/en/produkty/bluza-z-kapturem">Custom hoodies made to order</a></li>
+    <li><a href="/en/produkty/koszulka">Custom t-shirts made to order</a></li>
+  </ul>
 </section>
 
 <section class="seg-form-wrap" id="kontakt">
-  <div class="seg-form-label">Start a project</div>
+  <div class="seg-form-label">Start your project</div>
   <form class="form-grid" id="kontakt-form" action="https://formspree.io/f/xeewojzo" method="POST">
       <div class="form-row">
-        <div class="field"><label for="firma">Company or brand name</label><input type="text" id="firma" name="firma" placeholder="Your brand" required></div>
+        <div class="field"><label for="firma">Company or brand name</label><input type="text" id="firma" name="firma" placeholder="Your company / brand" required></div>
         <div class="field"><label for="imie">Full name</label><input type="text" id="imie" name="imie" placeholder="Jane Smith" required></div>
       </div>
       <div class="form-row">
@@ -384,16 +637,16 @@
         <div class="field"><label for="telefon">Phone</label><input type="tel" id="telefon" name="telefon" placeholder="+48 600 000 000"></div>
       </div>
       <div class="field"><label for="ilosc">Estimated quantity</label>
-        <select id="ilosc" name="ilosc"><option value="">Select a range</option><option>30–100 pieces</option><option>100–300 pieces</option><option>300–1000 pieces</option><option>Over 1000 pieces</option></select>
+        <select id="ilosc" name="ilosc"><option value="">Select a range</option><option>30-100 pieces</option><option>100-300 pieces</option><option>300-1000 pieces</option><option>Over 1000 pieces</option></select>
       </div>
       <div class="field"><label for="wiadomosc">Tell us about your project</label>
-        <textarea id="wiadomosc" name="wiadomosc" placeholder="Describe the product, fabric, branding, references or sample, timeline..." required></textarea>
+        <textarea id="wiadomosc" name="wiadomosc" placeholder="Describe the product, fabric, branding, references or a sample, timeline..." required></textarea>
       </div>
       <div class="checkbox-row">
         <input type="checkbox" id="rodo" name="rodo" required>
         <label for="rodo">I consent to Uniforno processing my personal data in order to respond to my inquiry, in accordance with the <a href="/en/polityka-prywatnosci">Privacy Policy</a>.</label>
       </div>
-      <input type="hidden" name="_subject" value="Inquiry — Clothing manufacturing for brands (EN)">
+      <input type="hidden" name="_subject" value="Inquiry: Clothing manufacturing for brands">
       <input type="hidden" name="_next" value="https://uniforno.pl/en/dziekujemy">
       <button type="submit" class="form-submit" id="form-submit-btn">Send inquiry →</button>
     </form>
@@ -402,6 +655,7 @@
       <p class="fs-text">We'll get back to you within 24 hours.</p>
     </div>
 </section>
+
 </div>
 
 <footer class="site-footer">
@@ -423,11 +677,6 @@
             ul. Jesionowa 3, 55-011 Siechnice
           </div>
         </div>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook Uniforno">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-        </div>
       </div>
       <a class="footer-cta" href="/en/kontakt">Get a quote</a>
     </div>
@@ -444,12 +693,32 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Who we make for</div>
+        <a href="/en/marki-odziezowe">For clothing brands</a>
+        <a href="/en/produkcja-merchu">Merch for artists &amp; creators</a>
         <a href="/en/oferta/dla-firm">For your whole team</a>
-        <a href="/en/oferta/dla-gastronomii">For hospitality & hotels</a>
+        <a href="/en/oferta/dla-gastronomii">For hospitality &amp; hotels</a>
         <a href="/en/oferta/dla-klubow-sportowych">For sports clubs</a>
-        <a href="/en/oferta/dla-eventow">For events & conferences</a>
-        <a href="/en/oferta/dla-szkol">For schools & universities</a>
-        <a href="/en/oferta/dla-agencji">For agencies & influencers</a>
+        <a href="/en/oferta/dla-eventow">For events &amp; conferences</a>
+        <a href="/en/oferta/dla-szkol">For schools &amp; universities</a>
+        <a href="/en/oferta/dla-agencji">For agencies</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">What we make</div>
+        <a href="/en/produkty/koszulka">T-shirt</a>
+        <a href="/en/produkty/longsleeve">Long sleeve</a>
+        <a href="/en/produkty/bluza-z-kapturem">Hoodie</a>
+        <a href="/en/produkty/crewneck">Crewneck</a>
+        <a href="/en/produkty/bluza-rozpinana">Zip hoodie</a>
+        <a href="/en/produkty/dresy">Sweatpants</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Clothing with your logo</div>
+        <a href="/en/bluzy-firmowe">Logo sweatshirts</a>
+        <a href="/en/koszulki-firmowe-z-logo">Company logo t-shirts</a>
+        <a href="/en/koszulki-polo-dla-firm">Company polo shirts</a>
+        <a href="/en/koszulki-z-haftem-logo">Embroidered logo t-shirts</a>
+        <a href="/en/odziez-firmowa-wroclaw">Company clothing in Wrocław</a>
+        <a href="/en/projektowanie-logo-dla-firmy">Logo design</a>
       </div>
     </div>
     <div class="footer-bottom">
