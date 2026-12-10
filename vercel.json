@@ -36,6 +36,46 @@
       "source": "/koszulki-dla-restauracji",
       "destination": "/oferta/dla-gastronomii",
       "statusCode": 301
+    },
+    {
+      "source": "/koszulki-dla-pracownikow",
+      "destination": "/koszulki-firmowe-z-logo",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/koszulki-dla-pracownikow",
+      "destination": "/en/koszulki-firmowe-z-logo",
+      "statusCode": 301
+    },
+    {
+      "source": "/odziez-firmowa-z-nadrukiem",
+      "destination": "/oferta/dla-firm",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/odziez-firmowa-z-nadrukiem",
+      "destination": "/en/oferta/dla-firm",
+      "statusCode": 301
+    },
+    {
+      "source": "/bluzy-robocze-z-nadrukiem",
+      "destination": "/bluzy-firmowe",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/bluzy-robocze-z-nadrukiem",
+      "destination": "/en/bluzy-firmowe",
+      "statusCode": 301
+    },
+    {
+      "source": "/produkty/polo",
+      "destination": "/koszulki-polo-dla-firm",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/produkty/polo",
+      "destination": "/en/koszulki-polo-dla-firm",
+      "statusCode": 301
     }
   ]
 }
