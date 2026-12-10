@@ -1,0 +1,41 @@
+{
+  "_opis": "Mapa fraz głównych (załącznik D) i wyjątki dla scripts/seo-check.py. Klucz = adres strony PL.",
+  "frazy": {
+    "/": "odzież z logo szyta od podstaw w Polsce",
+    "/marki-odziezowe": "producent odzieży dla marek",
+    "/produkcja-merchu": "produkcja merchu",
+    "/produkty": "produkty szyte na zamówienie",
+    "/produkty/bluza-z-kapturem": "bluza z kapturem na zamówienie",
+    "/produkty/koszulka": "t-shirt na zamówienie",
+    "/produkty/longsleeve": "longsleeve na zamówienie",
+    "/produkty/crewneck": "crewneck na zamówienie",
+    "/produkty/bluza-rozpinana": "bluza rozpinana z kapturem",
+    "/produkty/dresy": "spodnie dresowe z logo",
+    "/bluzy-firmowe": "bluzy z logo",
+    "/koszulki-firmowe-z-logo": "koszulki z logo firmy",
+    "/koszulki-polo-dla-firm": "koszulki polo dla firm",
+    "/koszulki-z-haftem-logo": "koszulki z haftem logo",
+    "/odziez-firmowa-wroclaw": "odzież firmowa Wrocław",
+    "/projektowanie-logo-dla-firmy": "projektowanie logo dla firmy",
+    "/oferta": "dla kogo szyjemy",
+    "/oferta/dla-firm": "odzież firmowa z logo",
+    "/oferta/dla-gastronomii": "odzież dla gastronomii i hoteli",
+    "/oferta/dla-klubow-sportowych": "odzież dla klubów sportowych",
+    "/oferta/dla-eventow": "odzież na eventy i konferencje",
+    "/oferta/dla-szkol": "odzież dla szkół i uczelni",
+    "/oferta/dla-agencji": "odzież z logo dla agencji",
+    "/blog/haft-vs-nadruk-co-wybrac": "haft czy nadruk",
+    "/blog/ile-kosztuje-koszulka-firmowa-z-logo": "ile kosztuje koszulka firmowa z logo"
+  },
+  "tylko_tytul": ["/", "/oferta"],
+  "faqpage_sprzed_zlecenia": ["/", "/en", "/oferta/dla-firm", "/en/oferta/dla-firm", "/blog/ile-kosztuje-koszulka-firmowa-z-logo", "/en/blog/ile-kosztuje-koszulka-firmowa-z-logo"],
+  "wpis_o_cenach": ["/blog/ile-kosztuje-koszulka-firmowa-z-logo", "/en/blog/ile-kosztuje-koszulka-firmowa-z-logo"],
+  "polityka_prywatnosci": ["/polityka-prywatnosci", "/en/polityka-prywatnosci"],
+  "nowe_teksty": [
+    "/marki-odziezowe", "/produkcja-merchu", "/produkty", "/produkty/koszulka", "/produkty/longsleeve",
+    "/produkty/bluza-z-kapturem", "/produkty/crewneck", "/produkty/bluza-rozpinana", "/produkty/dresy",
+    "/produkty/krotkie-spodenki", "/produkty/torby", "/bluzy-firmowe", "/koszulki-firmowe-z-logo",
+    "/koszulki-polo-dla-firm", "/koszulki-z-haftem-logo", "/odziez-firmowa-wroclaw", "/oferta/dla-firm",
+    "/oferta/dla-agencji", "/404"
+  ]
+}
